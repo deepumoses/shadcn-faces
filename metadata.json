@@ -1,0 +1,6 @@
+{
+  "name": "Faces — Notion-Inspired shadcn/ui Registry",
+  "description": "A configurable shadcn/ui component registry of Notion-inspired expressive faces that attach to buttons, inputs, and any UI element.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

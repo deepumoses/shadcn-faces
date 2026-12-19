@@ -1,0 +1,146 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "faces",
+  "homepage": "https://faces-registry.example.com",
+  "items": [
+    {
+      "name": "face-types",
+      "type": "registry:lib",
+      "title": "Face Types & Presets",
+      "description": "TypeScript types, 12 expression definitions, 9 hairstyle keys, accessories, ink tones, and character presets for the Faces registry.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/faces/lib/face-types.ts",
+          "type": "registry:lib",
+          "target": "lib/face-types.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-cursor-look",
+      "type": "registry:hook",
+      "title": "useCursorLook & useNaturalBlink",
+      "description": "Pointer-tracking pupil hook and natural idle blinking hook with automatic prefers-reduced-motion compliance.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/faces/hooks/use-cursor-look.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-cursor-look.ts"
+        }
+      ]
+    },
+    {
+      "name": "notion-face",
+      "type": "registry:ui",
+      "title": "NotionFace",
+      "description": "Configurable Notion-inspired monochrome SVG face component supporting 12 expressions, 9 hairstyles, 8 accessories, 5 facial hair styles, eye tracking, and dark mode.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "face-types",
+        "use-cursor-look"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/components/notion-face.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/notion-face.tsx"
+        }
+      ]
+    },
+    {
+      "name": "face-attach",
+      "type": "registry:ui",
+      "title": "FaceAttach",
+      "description": "Composable wrapper that attaches a NotionFace next to or peeking over any button, input, or UI element with automatic hover, active, focus, and disabled expression transitions.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "notion-face",
+        "face-types"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/components/face-attach.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/face-attach.tsx"
+        }
+      ]
+    },
+    {
+      "name": "face-button",
+      "type": "registry:ui",
+      "title": "FaceButton",
+      "description": "Drop-in shadcn/ui Button component with an integrated expression-reactive NotionFace positioned left, right, or peeking above the button.",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "notion-face",
+        "face-types"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/components/face-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/face-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faces-kit",
+      "type": "registry:component",
+      "title": "Faces Complete Kit",
+      "description": "Installs the complete Faces registry bundle: NotionFace, FaceAttach, FaceButton, useCursorLook hook, and TypeScript presets.",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "face-types",
+        "use-cursor-look",
+        "notion-face",
+        "face-attach",
+        "face-button"
+      ],
+      "files": [
+        {
+          "path": "registry/faces/lib/face-types.ts",
+          "type": "registry:lib",
+          "target": "lib/face-types.ts"
+        },
+        {
+          "path": "registry/faces/hooks/use-cursor-look.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-cursor-look.ts"
+        },
+        {
+          "path": "registry/faces/components/notion-face.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/notion-face.tsx"
+        },
+        {
+          "path": "registry/faces/components/face-attach.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/face-attach.tsx"
+        },
+        {
+          "path": "registry/faces/components/face-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/face-button.tsx"
+        }
+      ]
+    }
+  ]
+}
