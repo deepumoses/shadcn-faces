@@ -17,6 +17,15 @@
     "allowJs": true,
     "jsx": "react-jsx",
     "paths": {
+      "@/lib/face-types": [
+        "./registry/faces/lib/face-types"
+      ],
+      "@/hooks/use-cursor-look": [
+        "./registry/faces/hooks/use-cursor-look"
+      ],
+      "@/components/ui/face": [
+        "./registry/faces/components/face"
+      ],
       "@/*": [
         "./*"
       ]

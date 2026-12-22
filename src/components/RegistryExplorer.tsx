@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 export function RegistryExplorer() {
   const [pm, setPm] = React.useState<PackageManager>("npm");
-  const [baseUrl, setBaseUrl] = React.useState("https://your-domain.com/r");
+  const [baseUrl, setBaseUrl] = React.useState("https://shadcn-faces.vercel.app/r");
   const [selectedItem, setSelectedItem] = React.useState("faces-kit");
   const [fileCategory, setFileCategory] = React.useState<"manifest" | "source" | "compiled">(
     "manifest"

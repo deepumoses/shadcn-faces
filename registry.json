@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "faces",
-  "homepage": "https://faces-registry.example.com",
+  "homepage": "https://shadcn-faces.vercel.app",
   "items": [
     {
       "name": "face-types",
@@ -13,8 +13,7 @@
       "files": [
         {
           "path": "registry/faces/lib/face-types.ts",
-          "type": "registry:lib",
-          "target": "lib/face-types.ts"
+          "type": "registry:lib"
         }
       ]
     },
@@ -28,8 +27,7 @@
       "files": [
         {
           "path": "registry/faces/hooks/use-cursor-look.ts",
-          "type": "registry:hook",
-          "target": "hooks/use-cursor-look.ts"
+          "type": "registry:hook"
         }
       ]
     },
@@ -37,16 +35,65 @@
       "name": "face",
       "type": "registry:ui",
       "title": "Face",
-      "description": "Configurable monochrome SVG face component supporting 12 expressions, 9 hairstyles, 8 accessories, 5 facial hair styles, eye tracking, and dark mode.",
+      "description": "Configurable monochrome SVG face component supporting 12 expressions, 9 hairstyles, 8 accessories, 5 facial hair styles, eye tracking, ambient expression animations, and dark mode.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["face-types", "use-cursor-look"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face-types.json",
+        "https://shadcn-faces.vercel.app/r/use-cursor-look.json"
+      ],
       "files": [
         {
           "path": "registry/faces/components/face.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/face.tsx"
+          "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@keyframes face-sweat-drop": {
+          "0%, 100%": {
+            "transform": "translateY(0px)",
+            "opacity": "0.95"
+          },
+          "50%": {
+            "transform": "translateY(2.5px)",
+            "opacity": "0.7"
+          }
+        },
+        "@keyframes face-zzz-float": {
+          "0%, 100%": {
+            "transform": "translate(0px, 0px)",
+            "opacity": "0.9"
+          },
+          "50%": {
+            "transform": "translate(1.5px, -2.5px)",
+            "opacity": "0.5"
+          }
+        },
+        "@keyframes face-spark-pop": {
+          "0%, 100%": {
+            "transform": "scale(1)",
+            "opacity": "0.95"
+          },
+          "50%": {
+            "transform": "scale(1.1)",
+            "opacity": "0.65"
+          }
+        },
+        ".animate-face-sweat": {
+          "animation": "face-sweat-drop 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite"
+        },
+        ".animate-face-zzz": {
+          "animation": "face-zzz-float 2.4s ease-in-out infinite"
+        },
+        ".animate-face-spark": {
+          "animation": "face-spark-pop 1.6s ease-in-out infinite",
+          "transform-origin": "center"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ".animate-face-sweat, .animate-face-zzz, .animate-face-spark": {
+            "animation": "none"
+          }
+        }
+      }
     },
     {
       "name": "face-attach",
@@ -54,12 +101,14 @@
       "title": "FaceAttach",
       "description": "Composable wrapper that attaches a Face next to or peeking over any button, input, or UI element with automatic hover, active, focus, and disabled expression transitions.",
       "dependencies": ["clsx", "tailwind-merge"],
-      "registryDependencies": ["face", "face-types"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face.json",
+        "https://shadcn-faces.vercel.app/r/face-types.json"
+      ],
       "files": [
         {
           "path": "registry/faces/components/face-attach.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/face-attach.tsx"
+          "type": "registry:ui"
         }
       ]
     },
@@ -69,12 +118,14 @@
       "title": "FaceButton",
       "description": "Drop-in shadcn/ui Button component with an integrated expression-reactive Face positioned left, right, or peeking above the button.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": ["face", "face-types"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face.json",
+        "https://shadcn-faces.vercel.app/r/face-types.json"
+      ],
       "files": [
         {
           "path": "registry/faces/components/face-button.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/face-button.tsx"
+          "type": "registry:ui"
         }
       ]
     },
@@ -82,42 +133,78 @@
       "name": "faces-kit",
       "type": "registry:component",
       "title": "Faces Complete Kit",
-      "description": "Installs the complete Faces registry bundle: Face, FaceAttach, FaceButton, useCursorLook hook, and TypeScript presets.",
+      "description": "Installs the complete Faces registry bundle in one request: Face, FaceAttach, FaceButton, useCursorLook hook, TypeScript presets, and expression animation CSS.",
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
-      "registryDependencies": [
-        "face-types",
-        "use-cursor-look",
-        "face",
-        "face-attach",
-        "face-button"
-      ],
+      "registryDependencies": [],
       "files": [
         {
           "path": "registry/faces/lib/face-types.ts",
-          "type": "registry:lib",
-          "target": "lib/face-types.ts"
+          "type": "registry:lib"
         },
         {
           "path": "registry/faces/hooks/use-cursor-look.ts",
-          "type": "registry:hook",
-          "target": "hooks/use-cursor-look.ts"
+          "type": "registry:hook"
         },
         {
           "path": "registry/faces/components/face.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/face.tsx"
+          "type": "registry:ui"
         },
         {
           "path": "registry/faces/components/face-attach.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/face-attach.tsx"
+          "type": "registry:ui"
         },
         {
           "path": "registry/faces/components/face-button.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/face-button.tsx"
+          "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@keyframes face-sweat-drop": {
+          "0%, 100%": {
+            "transform": "translateY(0px)",
+            "opacity": "0.95"
+          },
+          "50%": {
+            "transform": "translateY(2.5px)",
+            "opacity": "0.7"
+          }
+        },
+        "@keyframes face-zzz-float": {
+          "0%, 100%": {
+            "transform": "translate(0px, 0px)",
+            "opacity": "0.9"
+          },
+          "50%": {
+            "transform": "translate(1.5px, -2.5px)",
+            "opacity": "0.5"
+          }
+        },
+        "@keyframes face-spark-pop": {
+          "0%, 100%": {
+            "transform": "scale(1)",
+            "opacity": "0.95"
+          },
+          "50%": {
+            "transform": "scale(1.1)",
+            "opacity": "0.65"
+          }
+        },
+        ".animate-face-sweat": {
+          "animation": "face-sweat-drop 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite"
+        },
+        ".animate-face-zzz": {
+          "animation": "face-zzz-float 2.4s ease-in-out infinite"
+        },
+        ".animate-face-spark": {
+          "animation": "face-spark-pop 1.6s ease-in-out infinite",
+          "transform-origin": "center"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ".animate-face-sweat, .animate-face-zzz, .animate-face-spark": {
+            "animation": "none"
+          }
+        }
+      }
     }
   ]
 }

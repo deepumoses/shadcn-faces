@@ -57,7 +57,7 @@ export default function App() {
     }
   };
 
-  const heroInstallCmd = "npx shadcn@latest add https://your-domain.com/r/faces-kit.json";
+  const heroInstallCmd = "npx shadcn@latest add https://shadcn-faces.vercel.app/r/faces-kit.json";
 
   return (
     <div className="min-h-screen bg-white text-[#111315] transition-colors duration-200 dark:bg-[#0D0F12] dark:text-[#F4F5F7]">

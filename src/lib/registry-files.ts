@@ -155,8 +155,8 @@ export const REGISTRY_ITEMS_META: RegistryItemMeta[] = [
     type: "registry:component",
     target: "components/ui/* + hooks/* + lib/*",
     npmDeps: ["class-variance-authority", "clsx", "tailwind-merge"],
-    registryDeps: ["face", "face-attach", "face-button", "use-cursor-look", "face-types"],
-    summary: "All components, hooks, and TypeScript presets in one command.",
+    registryDeps: [],
+    summary: "All components, hooks, types, and CSS animations in one self-contained install.",
   },
   {
     name: "face",

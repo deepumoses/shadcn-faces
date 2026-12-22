@@ -12,8 +12,8 @@ import {
   type FaceHairStyle,
   type FaceSizePreset,
   type FaceTone,
-} from "../lib/face-types";
-import { useCursorLook, useNaturalBlink } from "../hooks/use-cursor-look";
+} from "@/lib/face-types";
+import { useCursorLook, useNaturalBlink } from "@/hooks/use-cursor-look";
 
 export interface FaceProps extends React.SVGAttributes<SVGSVGElement> {
   /** Facial expression preset */
@@ -96,34 +96,34 @@ export const Face = React.forwardRef<SVGSVGElement, FaceProps>(
     const cssVars = React.useMemo(() => {
       if (surface === "paper") {
         return {
-          "--nf-ink": toneSpec.ink,
-          "--nf-paper": toneSpec.paper,
-          "--nf-accent": toneSpec.accent,
+          "--face-ink": toneSpec.ink,
+          "--face-paper": toneSpec.paper,
+          "--face-accent": toneSpec.accent,
         } as React.CSSProperties;
       }
       if (surface === "inverted") {
         return {
-          "--nf-ink": toneSpec.darkInk,
-          "--nf-paper": toneSpec.darkPaper,
-          "--nf-accent": toneSpec.darkInk,
+          "--face-ink": toneSpec.darkInk,
+          "--face-paper": toneSpec.darkPaper,
+          "--face-accent": toneSpec.darkInk,
         } as React.CSSProperties;
       }
       return {
-        "--nf-ink-light": toneSpec.ink,
-        "--nf-paper-light": toneSpec.paper,
-        "--nf-ink-dark": toneSpec.darkInk,
-        "--nf-paper-dark": toneSpec.darkPaper,
+        "--face-ink-light": toneSpec.ink,
+        "--face-paper-light": toneSpec.paper,
+        "--face-ink-dark": toneSpec.darkInk,
+        "--face-paper-dark": toneSpec.darkPaper,
       } as React.CSSProperties;
     }, [surface, toneSpec]);
 
     const inkColor =
       surface === "auto"
-        ? "var(--nf-ink, var(--nf-ink-light))"
-        : "var(--nf-ink)";
+        ? "var(--face-ink, var(--face-ink-light))"
+        : "var(--face-ink)";
     const paperColor =
       surface === "auto"
-        ? "var(--nf-paper, var(--nf-paper-light))"
-        : "var(--nf-paper)";
+        ? "var(--face-paper, var(--face-paper-light))"
+        : "var(--face-paper)";
 
     // Eye offset for thinking / looking
     const expressionLookX = expression === "thinking" ? 1.8 : 0;
@@ -152,7 +152,7 @@ export const Face = React.forwardRef<SVGSVGElement, FaceProps>(
         className={cn(
           "inline-block shrink-0 select-none overflow-visible",
           surface === "auto" &&
-            "[--nf-ink:var(--nf-ink-light)] [--nf-paper:var(--nf-paper-light)] dark:[--nf-ink:var(--nf-ink-dark)] dark:[--nf-paper:var(--nf-paper-dark)]",
+            "[--face-ink:var(--face-ink-light)] [--face-paper:var(--face-paper-light)] dark:[--face-ink:var(--face-ink-dark)] dark:[--face-paper:var(--face-paper-dark)]",
           className
         )}
         style={{ ...cssVars, ...style }}

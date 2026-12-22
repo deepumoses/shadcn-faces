@@ -1,6 +1,0 @@
-{
-  "name": "Faces — Expressive shadcn/ui Registry",
-  "description": "A configurable shadcn/ui component registry of expressive illustrated faces that attach to buttons, inputs, and any UI element.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

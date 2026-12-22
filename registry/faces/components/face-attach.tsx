@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { Face, type FaceProps } from "./face";
-import type { FaceExpression, FacePlacement } from "../lib/face-types";
+import { Face, type FaceProps } from "@/components/ui/face";
+import type { FaceExpression, FacePlacement } from "@/lib/face-types";
 
 export interface FaceAttachProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Idle facial expression */
