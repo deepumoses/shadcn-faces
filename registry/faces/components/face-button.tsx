@@ -3,7 +3,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
-import { NotionFace, type NotionFaceProps } from "./notion-face";
+import { Face, type FaceProps } from "./face";
 import type { FaceExpression } from "../lib/face-types";
 
 const faceButtonVariants = cva(
@@ -44,16 +44,16 @@ export interface FaceButtonProps
   hoverExpression?: FaceExpression;
   /** Expression while pressed */
   activeExpression?: FaceExpression;
-  /** Placement of the Notion face inside or above the button */
+  /** Placement of the face inside or above the button */
   facePlacement?: "left" | "right" | "peek-top";
   /** Face size in pixels (defaults to button size) */
   faceSize?: number;
-  /** Additional NotionFace customization props */
-  faceProps?: Omit<NotionFaceProps, "expression" | "size">;
+  /** Additional Face customization props */
+  faceProps?: Omit<FaceProps, "expression" | "size">;
 }
 
 /**
- * Drop-in shadcn/ui button with an integrated, expression-reactive NotionFace.
+ * Drop-in shadcn/ui button with an integrated, expression-reactive Face.
  */
 export const FaceButton = React.forwardRef<HTMLButtonElement, FaceButtonProps>(
   (
@@ -117,10 +117,10 @@ export const FaceButton = React.forwardRef<HTMLButtonElement, FaceButtonProps>(
               )
         )}
       >
-        <NotionFace
+        <Face
           size={computedSize}
           collar={false}
-          frame={facePlacement === "peek-top" ? "none" : "circle"}
+          frame={facePlacement === "peek-top" ? "none" : "squircle"}
           surface={resolvedSurface}
           label=""
           {...faceProps}

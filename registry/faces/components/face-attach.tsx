@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { NotionFace, type NotionFaceProps } from "./notion-face";
+import { Face, type FaceProps } from "./face";
 import type { FaceExpression, FacePlacement } from "../lib/face-types";
 
 export interface FaceAttachProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -20,8 +20,8 @@ export interface FaceAttachProps extends React.HTMLAttributes<HTMLDivElement> {
   disabled?: boolean;
   /** Where to place the face relative to the wrapped element */
   placement?: FacePlacement;
-  /** Additional NotionFace customization props (hair, accessory, tone, size, etc.) */
-  faceProps?: Omit<NotionFaceProps, "expression">;
+  /** Additional Face customization props (hair, accessory, tone, size, etc.) */
+  faceProps?: Omit<FaceProps, "expression">;
   /** Override expression externally (e.g., validation error or success state) */
   forceExpression?: FaceExpression;
   /** Wrapped element (button, input, card, badge, link, etc.) */
@@ -29,7 +29,7 @@ export interface FaceAttachProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Composable wrapper that attaches a reactive NotionFace next to or peeking over
+ * Composable wrapper that attaches a reactive Face next to or peeking over
  * any UI element, automatically transitioning expressions on hover, press, and focus.
  */
 export const FaceAttach = React.forwardRef<HTMLDivElement, FaceAttachProps>(
@@ -111,7 +111,7 @@ export const FaceAttach = React.forwardRef<HTMLDivElement, FaceAttachProps>(
           ]
         )}
       >
-        <NotionFace
+        <Face
           size={isFloating ? 38 : 34}
           collar={placement !== "peek-top"}
           label=""

@@ -20,13 +20,14 @@ const OUTPUT_DIR = path.join(ROOT, "public", "r");
 
 /**
  * Rewrites relative imports inside registry source files to Next.js App Router
- * shadcn alias imports (@/lib/face-types, @/hooks/use-cursor-look, @/components/ui/notion-face).
+ * shadcn alias imports (@/lib/face-types, @/hooks/use-cursor-look, @/components/ui/face).
  */
 function rewriteImportsForTarget(source) {
   return source
     .replaceAll("../lib/face-types", "@/lib/face-types")
     .replaceAll("../hooks/use-cursor-look", "@/hooks/use-cursor-look")
-    .replaceAll("./notion-face", "@/components/ui/notion-face");
+    .replaceAll('"./face"', '"@/components/ui/face"')
+    .replaceAll("'./face'", "'@/components/ui/face'");
 }
 
 function buildRegistry() {

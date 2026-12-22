@@ -3,10 +3,10 @@ import componentsJsonRaw from "@/components.json?raw";
 import buildScriptRaw from "@/scripts/build-registry.mjs?raw";
 import faceTypesRaw from "@/registry/faces/lib/face-types.ts?raw";
 import cursorHookRaw from "@/registry/faces/hooks/use-cursor-look.ts?raw";
-import notionFaceRaw from "@/registry/faces/components/notion-face.tsx?raw";
+import faceRaw from "@/registry/faces/components/face.tsx?raw";
 import faceAttachRaw from "@/registry/faces/components/face-attach.tsx?raw";
 import faceButtonRaw from "@/registry/faces/components/face-button.tsx?raw";
-import compiledNotionFaceRaw from "@/public/r/notion-face.json?raw";
+import compiledFaceRaw from "@/public/r/face.json?raw";
 import compiledFaceAttachRaw from "@/public/r/face-attach.json?raw";
 import compiledFaceButtonRaw from "@/public/r/face-button.json?raw";
 import compiledFacesKitRaw from "@/public/r/faces-kit.json?raw";
@@ -51,14 +51,14 @@ export const REGISTRY_FILES: RegistryFileEntry[] = [
     content: buildScriptRaw,
   },
   {
-    id: "notion-face.tsx",
-    filename: "notion-face.tsx",
-    path: "registry/faces/components/notion-face.tsx",
-    target: "components/ui/notion-face.tsx",
+    id: "face.tsx",
+    filename: "face.tsx",
+    path: "registry/faces/components/face.tsx",
+    target: "components/ui/face.tsx",
     category: "source",
     language: "tsx",
-    description: "Core monochrome SVG Notion-style face with 12 expressions, 9 hairstyles, 8 accessories, and eye tracking.",
-    content: notionFaceRaw,
+    description: "Core monochrome SVG face with 12 expressions, 9 hairstyles, 8 accessories, and eye tracking.",
+    content: faceRaw,
   },
   {
     id: "face-attach.tsx",
@@ -67,7 +67,7 @@ export const REGISTRY_FILES: RegistryFileEntry[] = [
     target: "components/ui/face-attach.tsx",
     category: "source",
     language: "tsx",
-    description: "Composable wrapper placing a reactive NotionFace next to or peeking over any button, input, or element.",
+    description: "Composable wrapper placing a reactive Face next to or peeking over any button, input, or element.",
     content: faceAttachRaw,
   },
   {
@@ -77,7 +77,7 @@ export const REGISTRY_FILES: RegistryFileEntry[] = [
     target: "components/ui/face-button.tsx",
     category: "source",
     language: "tsx",
-    description: "Drop-in shadcn/ui Button built with CVA and an integrated state-reactive NotionFace.",
+    description: "Drop-in shadcn/ui Button built with CVA and an integrated state-reactive Face.",
     content: faceButtonRaw,
   },
   {
@@ -110,13 +110,13 @@ export const REGISTRY_FILES: RegistryFileEntry[] = [
     content: compiledFacesKitRaw,
   },
   {
-    id: "public-notion-face",
-    filename: "notion-face.json",
-    path: "public/r/notion-face.json",
+    id: "public-face",
+    filename: "face.json",
+    path: "public/r/face.json",
     category: "compiled",
     language: "json",
-    description: "Compiled static endpoint for installing only NotionFace.",
-    content: compiledNotionFaceRaw,
+    description: "Compiled static endpoint for installing only Face.",
+    content: compiledFaceRaw,
   },
   {
     id: "public-face-attach",
@@ -155,17 +155,17 @@ export const REGISTRY_ITEMS_META: RegistryItemMeta[] = [
     type: "registry:component",
     target: "components/ui/* + hooks/* + lib/*",
     npmDeps: ["class-variance-authority", "clsx", "tailwind-merge"],
-    registryDeps: ["notion-face", "face-attach", "face-button", "use-cursor-look", "face-types"],
+    registryDeps: ["face", "face-attach", "face-button", "use-cursor-look", "face-types"],
     summary: "All components, hooks, and TypeScript presets in one command.",
   },
   {
-    name: "notion-face",
-    title: "NotionFace",
+    name: "face",
+    title: "Face",
     type: "registry:ui",
-    target: "components/ui/notion-face.tsx",
+    target: "components/ui/face.tsx",
     npmDeps: ["clsx", "tailwind-merge"],
     registryDeps: ["face-types", "use-cursor-look"],
-    summary: "Configurable monochrome SVG Notion face component.",
+    summary: "Configurable monochrome SVG face component.",
   },
   {
     name: "face-attach",
@@ -173,7 +173,7 @@ export const REGISTRY_ITEMS_META: RegistryItemMeta[] = [
     type: "registry:ui",
     target: "components/ui/face-attach.tsx",
     npmDeps: ["clsx", "tailwind-merge"],
-    registryDeps: ["notion-face", "face-types"],
+    registryDeps: ["face", "face-types"],
     summary: "Place an expression-reactive face next to or peeking over any element.",
   },
   {
@@ -182,7 +182,7 @@ export const REGISTRY_ITEMS_META: RegistryItemMeta[] = [
     type: "registry:ui",
     target: "components/ui/face-button.tsx",
     npmDeps: ["class-variance-authority", "clsx", "tailwind-merge"],
-    registryDeps: ["notion-face", "face-types"],
+    registryDeps: ["face", "face-types"],
     summary: "CVA-styled shadcn button with built-in face placement and state triggers.",
   },
   {

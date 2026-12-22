@@ -9,7 +9,7 @@ export interface LookOffset {
 
 /**
  * Tracks pointer position relative to a target element and returns a clamped
- * normalized offset in [-maxOffset, maxOffset] for subtle Notion-style eye tracking.
+ * normalized offset in [-maxOffset, maxOffset] for subtle eye tracking.
  * Respects prefers-reduced-motion automatically.
  */
 export function useCursorLook(

@@ -48,7 +48,7 @@ export type FaceTone =
   | "amber"
   | "crimson";
 
-export type FaceFrame = "none" | "circle" | "squircle";
+export type FaceFrame = "none" | "squircle";
 
 export type FaceSizePreset = "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -143,7 +143,7 @@ export const FACE_TONES: Record<
   }
 > = {
   ink: {
-    label: "Notion Ink",
+    label: "Classic Ink",
     ink: "#161616",
     paper: "#FFFFFF",
     accent: "#161616",
@@ -201,7 +201,7 @@ export const FACE_PRESETS: {
   {
     id: "editor",
     name: "The Editor",
-    role: "Classic Notion silhouette",
+    role: "Classic editorial silhouette",
     config: {
       expression: "happy",
       hair: "classic",

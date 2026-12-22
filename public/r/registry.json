@@ -34,10 +34,10 @@
       ]
     },
     {
-      "name": "notion-face",
+      "name": "face",
       "type": "registry:ui",
-      "title": "NotionFace",
-      "description": "Configurable Notion-inspired monochrome SVG face component supporting 12 expressions, 9 hairstyles, 8 accessories, 5 facial hair styles, eye tracking, and dark mode.",
+      "title": "Face",
+      "description": "Configurable monochrome SVG face component supporting 12 expressions, 9 hairstyles, 8 accessories, 5 facial hair styles, eye tracking, and dark mode.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -48,9 +48,9 @@
       ],
       "files": [
         {
-          "path": "registry/faces/components/notion-face.tsx",
+          "path": "registry/faces/components/face.tsx",
           "type": "registry:ui",
-          "target": "components/ui/notion-face.tsx"
+          "target": "components/ui/face.tsx"
         }
       ]
     },
@@ -58,13 +58,13 @@
       "name": "face-attach",
       "type": "registry:ui",
       "title": "FaceAttach",
-      "description": "Composable wrapper that attaches a NotionFace next to or peeking over any button, input, or UI element with automatic hover, active, focus, and disabled expression transitions.",
+      "description": "Composable wrapper that attaches a Face next to or peeking over any button, input, or UI element with automatic hover, active, focus, and disabled expression transitions.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "notion-face",
+        "face",
         "face-types"
       ],
       "files": [
@@ -79,14 +79,14 @@
       "name": "face-button",
       "type": "registry:ui",
       "title": "FaceButton",
-      "description": "Drop-in shadcn/ui Button component with an integrated expression-reactive NotionFace positioned left, right, or peeking above the button.",
+      "description": "Drop-in shadcn/ui Button component with an integrated expression-reactive Face positioned left, right, or peeking above the button.",
       "dependencies": [
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
       "registryDependencies": [
-        "notion-face",
+        "face",
         "face-types"
       ],
       "files": [
@@ -101,7 +101,7 @@
       "name": "faces-kit",
       "type": "registry:component",
       "title": "Faces Complete Kit",
-      "description": "Installs the complete Faces registry bundle: NotionFace, FaceAttach, FaceButton, useCursorLook hook, and TypeScript presets.",
+      "description": "Installs the complete Faces registry bundle: Face, FaceAttach, FaceButton, useCursorLook hook, and TypeScript presets.",
       "dependencies": [
         "class-variance-authority",
         "clsx",
@@ -110,7 +110,7 @@
       "registryDependencies": [
         "face-types",
         "use-cursor-look",
-        "notion-face",
+        "face",
         "face-attach",
         "face-button"
       ],
@@ -126,9 +126,9 @@
           "target": "hooks/use-cursor-look.ts"
         },
         {
-          "path": "registry/faces/components/notion-face.tsx",
+          "path": "registry/faces/components/face.tsx",
           "type": "registry:ui",
-          "target": "components/ui/notion-face.tsx"
+          "target": "components/ui/face.tsx"
         },
         {
           "path": "registry/faces/components/face-attach.tsx",

@@ -98,9 +98,92 @@ ${childSnippet}
           </p>
         </div>
 
-        {/* Interactive Attachment Workbench */}
+        {/* Interactive Attachment Workbench: Face Preview Left, Controls Right */}
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Controls Column */}
+          {/* Interactive Preview & Code Column (Left) */}
+          <div className="flex flex-col gap-5 lg:col-span-7">
+            <div className="flex min-h-[220px] flex-col items-center justify-center rounded-xl border border-[#E4E6EB] bg-white p-8 dark:border-[#252A34] dark:bg-[#15181E]">
+              <p className="mb-6 text-xs text-[#5C626D] dark:text-[#9AA1AD]">
+                Hover, press, or focus the element below to test transitions
+              </p>
+
+              <FaceAttach
+                placement={placement}
+                expression={idleExpr}
+                hoverExpression={hoverExpr}
+                activeExpression={activeExpr}
+                focusExpression={elementKind === "input" ? "thinking" : undefined}
+                faceProps={{
+                  hair: baseConfig.hair,
+                  accessory: baseConfig.accessory,
+                  facialHair: baseConfig.facialHair,
+                  tone: baseConfig.tone,
+                  lookAtCursor: baseConfig.lookAtCursor,
+                  blink: baseConfig.blink,
+                  size: placement === "peek-top" ? 44 : 40,
+                }}
+              >
+                {elementKind === "primary-button" && (
+                  <button
+                    type="button"
+                    onClick={() => setPlaygroundClicks((c) => c + 1)}
+                    className="inline-flex h-11 items-center justify-center rounded-lg bg-[#111315] px-5 text-sm font-medium text-white transition-colors hover:bg-[#242931] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 dark:bg-[#F4F5F7] dark:text-[#111315] dark:hover:bg-[#E2E5EB] cursor-pointer whitespace-nowrap"
+                  >
+                    Publish Changes
+                    {playgroundClicks > 0 && (
+                      <span className="ml-2 font-mono text-xs opacity-75 tabular-nums">
+                        ({playgroundClicks})
+                      </span>
+                    )}
+                  </button>
+                )}
+
+                {elementKind === "destructive-button" && (
+                  <button
+                    type="button"
+                    onClick={() => setPlaygroundClicks((c) => c + 1)}
+                    className="inline-flex h-11 items-center justify-center rounded-lg bg-[#DC2626] px-5 text-sm font-medium text-white transition-colors hover:bg-[#B91C1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2 cursor-pointer whitespace-nowrap"
+                  >
+                    Delete Workspace
+                  </button>
+                )}
+
+                {elementKind === "input" && (
+                  <input
+                    type="text"
+                    placeholder="Type a workspace name..."
+                    aria-label="Workspace name demo"
+                    className="h-10 w-64 rounded-lg border border-[#D8DCE3] bg-white px-3.5 text-sm text-[#111315] placeholder:text-[#8E95A2] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-[#2C323F] dark:bg-[#0D0F12] dark:text-[#F4F5F7]"
+                  />
+                )}
+
+                {elementKind === "card" && (
+                  <div className="w-72 rounded-xl border border-[#E4E6EB] bg-[#F6F7F9] p-4 text-left dark:border-[#252A34] dark:bg-[#11141A]">
+                    <p className="text-sm font-semibold text-[#111315] dark:text-[#F4F5F7]">
+                      Weekly digest ready
+                    </p>
+                    <p className="mt-1 text-xs text-[#5C626D] dark:text-[#9AA1AD]">
+                      4 documentation updates merged since Tuesday.
+                    </p>
+                  </div>
+                )}
+              </FaceAttach>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-[#E4E6EB] bg-white dark:border-[#252A34] dark:bg-[#15181E]">
+              <div className="flex items-center justify-between border-b border-[#E4E6EB] bg-[#F6F7F9] px-4 py-2.5 dark:border-[#252A34] dark:bg-[#11141A]">
+                <span className="font-mono text-xs text-[#5C626D] dark:text-[#9AA1AD]">
+                  FaceAttach Usage
+                </span>
+                <CopyButton value={attachCode} label="Copy Snippet" />
+              </div>
+              <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#111315] dark:text-[#E6E8EE]">
+                <code>{attachCode}</code>
+              </pre>
+            </div>
+          </div>
+
+          {/* Controls Column (Right) */}
           <div className="flex flex-col gap-5 rounded-xl border border-[#E4E6EB] bg-white p-5 lg:col-span-5 dark:border-[#252A34] dark:bg-[#15181E]">
             <div>
               <span className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F7]">
@@ -238,89 +321,6 @@ ${childSnippet}
               Inherits your selected hairstyle, eyewear, and ink tone from the Face Studio above.
             </p>
           </div>
-
-          {/* Interactive Preview & Code Column */}
-          <div className="flex flex-col gap-5 lg:col-span-7">
-            <div className="flex min-h-[220px] flex-col items-center justify-center rounded-xl border border-[#E4E6EB] bg-white p-8 dark:border-[#252A34] dark:bg-[#15181E]">
-              <p className="mb-6 text-xs text-[#5C626D] dark:text-[#9AA1AD]">
-                Hover, press, or focus the element below to test transitions
-              </p>
-
-              <FaceAttach
-                placement={placement}
-                expression={idleExpr}
-                hoverExpression={hoverExpr}
-                activeExpression={activeExpr}
-                focusExpression={elementKind === "input" ? "thinking" : undefined}
-                faceProps={{
-                  hair: baseConfig.hair,
-                  accessory: baseConfig.accessory,
-                  facialHair: baseConfig.facialHair,
-                  tone: baseConfig.tone,
-                  lookAtCursor: baseConfig.lookAtCursor,
-                  blink: baseConfig.blink,
-                  size: placement === "peek-top" ? 44 : 40,
-                }}
-              >
-                {elementKind === "primary-button" && (
-                  <button
-                    type="button"
-                    onClick={() => setPlaygroundClicks((c) => c + 1)}
-                    className="inline-flex h-11 items-center justify-center rounded-lg bg-[#111315] px-5 text-sm font-medium text-white transition-colors hover:bg-[#242931] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 dark:bg-[#F4F5F7] dark:text-[#111315] dark:hover:bg-[#E2E5EB] cursor-pointer whitespace-nowrap"
-                  >
-                    Publish Changes
-                    {playgroundClicks > 0 && (
-                      <span className="ml-2 font-mono text-xs opacity-75 tabular-nums">
-                        ({playgroundClicks})
-                      </span>
-                    )}
-                  </button>
-                )}
-
-                {elementKind === "destructive-button" && (
-                  <button
-                    type="button"
-                    onClick={() => setPlaygroundClicks((c) => c + 1)}
-                    className="inline-flex h-11 items-center justify-center rounded-lg bg-[#DC2626] px-5 text-sm font-medium text-white transition-colors hover:bg-[#B91C1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2 cursor-pointer whitespace-nowrap"
-                  >
-                    Delete Workspace
-                  </button>
-                )}
-
-                {elementKind === "input" && (
-                  <input
-                    type="text"
-                    placeholder="Type a workspace name..."
-                    aria-label="Workspace name demo"
-                    className="h-10 w-64 rounded-lg border border-[#D8DCE3] bg-white px-3.5 text-sm text-[#111315] placeholder:text-[#8E95A2] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-[#2C323F] dark:bg-[#0D0F12] dark:text-[#F4F5F7]"
-                  />
-                )}
-
-                {elementKind === "card" && (
-                  <div className="w-72 rounded-xl border border-[#E4E6EB] bg-[#F6F7F9] p-4 text-left dark:border-[#252A34] dark:bg-[#11141A]">
-                    <p className="text-sm font-semibold text-[#111315] dark:text-[#F4F5F7]">
-                      Weekly digest ready
-                    </p>
-                    <p className="mt-1 text-xs text-[#5C626D] dark:text-[#9AA1AD]">
-                      4 documentation updates merged since Tuesday.
-                    </p>
-                  </div>
-                )}
-              </FaceAttach>
-            </div>
-
-            <div className="overflow-hidden rounded-xl border border-[#E4E6EB] bg-white dark:border-[#252A34] dark:bg-[#15181E]">
-              <div className="flex items-center justify-between border-b border-[#E4E6EB] bg-[#F6F7F9] px-4 py-2.5 dark:border-[#252A34] dark:bg-[#11141A]">
-                <span className="font-mono text-xs text-[#5C626D] dark:text-[#9AA1AD]">
-                  FaceAttach Usage
-                </span>
-                <CopyButton value={attachCode} label="Copy Snippet" />
-              </div>
-              <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#111315] dark:text-[#E6E8EE]">
-                <code>{attachCode}</code>
-              </pre>
-            </div>
-          </div>
         </div>
 
         {/* 4 Real-World Interactive UI Recipes */}
@@ -418,7 +418,7 @@ ${childSnippet}
                     type="text"
                     value={smartQuery}
                     onChange={(e) => setSmartQuery(e.target.value)}
-                    placeholder='Try "notion-faces" or "error"...'
+                    placeholder='Try "faces-ui" or "error"...'
                     aria-label="Validation-aware input demo"
                     className="h-10 w-full rounded-lg border border-[#D8DCE3] bg-white px-3.5 text-sm text-[#111315] placeholder:text-[#8E95A2] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 dark:border-[#2C323F] dark:bg-[#0D0F12] dark:text-[#F4F5F7]"
                   />

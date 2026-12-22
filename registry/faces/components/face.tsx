@@ -15,7 +15,7 @@ import {
 } from "../lib/face-types";
 import { useCursorLook, useNaturalBlink } from "../hooks/use-cursor-look";
 
-export interface NotionFaceProps extends React.SVGAttributes<SVGSVGElement> {
+export interface FaceProps extends React.SVGAttributes<SVGSVGElement> {
   /** Facial expression preset */
   expression?: FaceExpression;
   /** Hair style silhouette */
@@ -30,7 +30,7 @@ export interface NotionFaceProps extends React.SVGAttributes<SVGSVGElement> {
   frame?: FaceFrame;
   /** Size preset or explicit pixel value */
   size?: FaceSizePreset | number;
-  /** Show classic Notion crewneck collar and shoulders */
+  /** Show classic crewneck collar and shoulders */
   collar?: boolean;
   /** Track pointer subtly with pupils */
   lookAtCursor?: boolean;
@@ -46,7 +46,7 @@ export interface NotionFaceProps extends React.SVGAttributes<SVGSVGElement> {
 
 const STROKE_BASE = 2.6;
 
-export const NotionFace = React.forwardRef<SVGSVGElement, NotionFaceProps>(
+export const Face = React.forwardRef<SVGSVGElement, FaceProps>(
   (
     {
       expression = "neutral",
@@ -133,7 +133,7 @@ export const NotionFace = React.forwardRef<SVGSVGElement, NotionFaceProps>(
     const pupilY = (lookAtCursor ? look.y : 0) + expressionLookY;
 
     const ariaLabel =
-      label !== undefined ? label : `Notion-style face with ${expression} expression`;
+      label !== undefined ? label : `Illustrated face with ${expression} expression`;
     const isDecorative = ariaLabel === "";
 
     const strokeW = pixelSize <= 28 ? 3.0 : STROKE_BASE;
@@ -159,16 +159,6 @@ export const NotionFace = React.forwardRef<SVGSVGElement, NotionFaceProps>(
         {...props}
       >
         {/* Optional Frame */}
-        {frame === "circle" && (
-          <circle
-            cx="60"
-            cy="60"
-            r="56"
-            fill={paperColor}
-            stroke={inkColor}
-            strokeWidth={strokeW}
-          />
-        )}
         {frame === "squircle" && (
           <rect
             x="5"
@@ -235,7 +225,7 @@ export const NotionFace = React.forwardRef<SVGSVGElement, NotionFaceProps>(
             </g>
           )}
 
-          {/* Classic Notion Neck & Crewneck Collar */}
+          {/* Classic Neck & Crewneck Collar */}
           {collar && (
             <g>
               {/* Shoulders / Sweater */}
@@ -816,7 +806,7 @@ export const NotionFace = React.forwardRef<SVGSVGElement, NotionFaceProps>(
                 strokeWidth={strokeW * 0.85}
                 strokeLinejoin="round"
               />
-              {/* Notion editorial highlight lines */}
+              {/* Editorial highlight lines */}
               <path
                 d="M 48 29 C 56 26.5, 67 27, 74 31"
                 stroke={paperColor}
@@ -1038,4 +1028,4 @@ export const NotionFace = React.forwardRef<SVGSVGElement, NotionFaceProps>(
   }
 );
 
-NotionFace.displayName = "NotionFace";
+Face.displayName = "Face";

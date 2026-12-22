@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Shuffle, RotateCcw } from "lucide-react";
-import { NotionFace } from "@/registry/faces/components/notion-face";
+import { Face } from "@/registry/faces/components/face";
 import {
   FACE_ACCESSORIES,
   FACE_EXPRESSIONS,
@@ -25,7 +25,7 @@ interface FaceStudioProps {
 }
 
 export function FaceStudio({ config, onChange }: FaceStudioProps) {
-  const [previewSize, setPreviewSize] = React.useState<number>(156);
+  const [previewSize, setPreviewSize] = React.useState<number>(176);
   const [canvasBackdrop, setCanvasBackdrop] = React.useState<"light" | "dark">("light");
 
   const update = <K extends keyof FaceConfig>(key: K, value: FaceConfig[K]) => {
@@ -58,7 +58,8 @@ export function FaceStudio({ config, onChange }: FaceStudioProps) {
       blink: true,
       flip: false,
     });
-    setPreviewSize(156);
+    setPreviewSize(176);
+    setCanvasBackdrop("light");
   };
 
   const jsxSnippet = React.useMemo(() => {
@@ -76,105 +77,36 @@ export function FaceStudio({ config, onChange }: FaceStudioProps) {
     if (previewSize !== 48) props.push(`size={${previewSize}}`);
 
     if (props.length <= 3) {
-      return `<NotionFace ${props.join(" ")} />`;
+      return `<Face ${props.join(" ")} />`;
     }
-    return `<NotionFace\n  ${props.join("\n  ")}\n/>`;
+    return `<Face\n  ${props.join("\n  ")}\n/>`;
   }, [config, previewSize]);
 
+  const activeExpressionMeta = FACE_EXPRESSIONS.find((e) => e.id === config.expression);
+
   return (
-    <section id="studio" className="scroll-mt-20 border-t border-[#E4E6EB] py-16 dark:border-[#252A34]">
+    <section
+      id="studio"
+      className="scroll-mt-20 border-t border-[#E4E6EB] py-16 dark:border-[#252A34]"
+    >
       <div className="mx-auto max-w-[1200px] px-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs font-medium text-[#5C626D] dark:text-[#9AA1AD]">
-              01. Interactive Face Studio
-            </p>
-            <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#111315] sm:text-3xl dark:text-[#F4F5F7]">
-              Configure every trait and expression
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleRandomize}
-              className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#D8DCE3] bg-white px-3.5 text-xs font-medium text-[#111315] transition-colors hover:bg-[#F6F7F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#2C323F] dark:bg-[#15181E] dark:text-[#F4F5F7] dark:hover:bg-[#1D222B] cursor-pointer"
-            >
-              <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Randomize</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#D8DCE3] bg-white px-3.5 text-xs font-medium text-[#5C626D] transition-colors hover:bg-[#F6F7F9] hover:text-[#111315] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#2C323F] dark:bg-[#15181E] dark:text-[#9AA1AD] dark:hover:bg-[#1D222B] dark:hover:text-[#F4F5F7] cursor-pointer"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Reset</span>
-            </button>
-          </div>
+        <div>
+          <p className="text-xs font-medium text-[#5C626D] dark:text-[#9AA1AD]">
+            01. Interactive Face Studio
+          </p>
+          <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#111315] sm:text-3xl dark:text-[#F4F5F7]">
+            Configure every trait and expression
+          </h2>
         </div>
 
-        {/* Character Presets Strip */}
-        <div className="mt-6 flex flex-wrap items-center gap-2 border-b border-[#E4E6EB] pb-6 dark:border-[#252A34]">
-          <span className="mr-2 text-xs font-medium text-[#5C626D] dark:text-[#9AA1AD]">
-            Presets
-          </span>
-          {FACE_PRESETS.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              onClick={() => onChange((prev) => ({ ...prev, ...preset.config }))}
-              className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-[#E4E6EB] bg-white px-3 py-1.5 text-xs font-medium text-[#111315] transition-colors hover:border-[#111315] hover:bg-[#F6F7F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#252A34] dark:bg-[#15181E] dark:text-[#F4F5F7] dark:hover:border-[#525A69] dark:hover:bg-[#1C2029] cursor-pointer"
-            >
-              <NotionFace
-                size={22}
-                collar={false}
-                blink={false}
-                label=""
-                expression={preset.config.expression}
-                hair={preset.config.hair}
-                accessory={preset.config.accessory}
-                facialHair={preset.config.facialHair}
-                tone={preset.config.tone}
-              />
-              <span>{preset.name}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* 2-Column Studio Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Column: Stage + Generated JSX */}
-          <div className="flex flex-col gap-5 lg:col-span-5">
+        {/* 2-Column Studio Grid: Pure Face on Left, ALL Controls on Right */}
+        <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          {/* Left Column: Face Canvas + Live JSX Output */}
+          <div className="flex flex-col gap-5 lg:sticky lg:top-24 lg:col-span-5">
             <div className="overflow-hidden rounded-xl border border-[#E4E6EB] dark:border-[#252A34]">
-              {/* Stage Toolbar */}
-              <div className="flex items-center justify-between border-b border-[#E4E6EB] bg-[#F6F7F9] px-4 py-2.5 dark:border-[#252A34] dark:bg-[#15181E]">
-                <span className="text-xs font-medium text-[#5C626D] dark:text-[#9AA1AD]">
-                  Live Canvas · <span className="font-mono tabular-nums">{previewSize}px</span>
-                </span>
-                <div className="flex items-center gap-1 rounded-md bg-white p-0.5 border border-[#E4E6EB] dark:border-[#252A34] dark:bg-[#0D0F12]">
-                  {(["light", "dark"] as const).map((mode) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => setCanvasBackdrop(mode)}
-                      className={cn(
-                        "rounded px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-                        canvasBackdrop === mode
-                          ? "bg-[#111315] text-white dark:bg-[#F4F5F7] dark:text-[#111315]"
-                          : "text-[#5C626D] hover:text-[#111315] dark:text-[#9AA1AD] dark:hover:text-[#F4F5F7]"
-                      )}
-                    >
-                      {mode === "light" ? "Paper" : "Dark"}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Preview Stage */}
               <div
                 className={cn(
-                  "relative flex min-h-[300px] flex-col items-center justify-center p-8 transition-colors duration-200",
+                  "relative flex min-h-[380px] flex-col items-center justify-center p-10 transition-colors duration-200",
                   canvasBackdrop === "light"
                     ? "bg-white text-[#111315]"
                     : "bg-[#12151B] text-[#F4F5F7]"
@@ -187,7 +119,7 @@ export function FaceStudio({ config, onChange }: FaceStudioProps) {
                   backgroundSize: "18px 18px",
                 }}
               >
-                <NotionFace
+                <Face
                   expression={config.expression}
                   hair={config.hair}
                   accessory={config.accessory}
@@ -204,85 +136,13 @@ export function FaceStudio({ config, onChange }: FaceStudioProps) {
 
                 <p
                   className={cn(
-                    "mt-5 text-xs",
+                    "mt-6 text-xs",
                     canvasBackdrop === "light" ? "text-[#5C626D]" : "text-[#9AA1AD]"
                   )}
                 >
-                  {FACE_EXPRESSIONS.find((e) => e.id === config.expression)?.label} ·{" "}
-                  {FACE_EXPRESSIONS.find((e) => e.id === config.expression)?.cue}
+                  {activeExpressionMeta?.label} · {activeExpressionMeta?.cue} ·{" "}
+                  <span className="font-mono tabular-nums">{previewSize}px</span>
                 </p>
-              </div>
-
-              {/* Quick Toggles Footer */}
-              <div className="border-t border-[#E4E6EB] bg-white p-4 dark:border-[#252A34] dark:bg-[#11141A]">
-                <div className="flex items-center justify-between gap-4">
-                  <label
-                    htmlFor="face-size-slider"
-                    className="text-xs font-medium text-[#5C626D] whitespace-nowrap dark:text-[#9AA1AD]"
-                  >
-                    Scale
-                  </label>
-                  <input
-                    id="face-size-slider"
-                    type="range"
-                    min={24}
-                    max={200}
-                    step={4}
-                    value={previewSize}
-                    onChange={(e) => setPreviewSize(Number(e.target.value))}
-                    className="h-1.5 w-full cursor-pointer accent-[#2563EB]"
-                  />
-                  <span className="w-12 text-right font-mono text-xs tabular-nums text-[#111315] dark:text-[#F4F5F7]">
-                    {previewSize}px
-                  </span>
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  {(
-                    [
-                      { key: "lookAtCursor", label: "Track Cursor" },
-                      { key: "blink", label: "Idle Blink" },
-                      { key: "collar", label: "Collar" },
-                      { key: "flip", label: "Mirror" },
-                    ] as const
-                  ).map((toggle) => {
-                    const active = config[toggle.key];
-                    return (
-                      <button
-                        key={toggle.key}
-                        type="button"
-                        onClick={() => update(toggle.key, !active)}
-                        aria-pressed={active}
-                        className={cn(
-                          "rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-                          active
-                            ? "border-[#111315] bg-[#111315] text-white dark:border-[#F4F5F7] dark:bg-[#F4F5F7] dark:text-[#111315]"
-                            : "border-[#D8DCE3] bg-white text-[#5C626D] hover:text-[#111315] dark:border-[#2C323F] dark:bg-[#15181E] dark:text-[#9AA1AD] dark:hover:text-[#F4F5F7]"
-                        )}
-                      >
-                        {toggle.label}
-                      </button>
-                    );
-                  })}
-
-                  <div className="ml-auto flex items-center gap-1 rounded-md border border-[#E4E6EB] bg-[#F6F7F9] p-0.5 dark:border-[#252A34] dark:bg-[#15181E]">
-                    {(["none", "circle", "squircle"] as FaceFrame[]).map((fr) => (
-                      <button
-                        key={fr}
-                        type="button"
-                        onClick={() => update("frame", fr)}
-                        className={cn(
-                          "rounded px-2 py-1 text-xs font-medium capitalize transition-colors whitespace-nowrap shrink-0 cursor-pointer",
-                          config.frame === fr
-                            ? "bg-white text-[#111315] shadow-xs dark:bg-[#232833] dark:text-[#F4F5F7]"
-                            : "text-[#5C626D] hover:text-[#111315] dark:text-[#9AA1AD]"
-                        )}
-                      >
-                        {fr}
-                      </button>
-                    ))}
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -300,8 +160,59 @@ export function FaceStudio({ config, onChange }: FaceStudioProps) {
             </div>
           </div>
 
-          {/* Right Column: Trait Pickers */}
-          <div className="flex flex-col gap-7 lg:col-span-7">
+          {/* Right Column: ALL Face Controls */}
+          <div className="flex flex-col gap-7 rounded-xl border border-[#E4E6EB] bg-white p-6 lg:col-span-7 dark:border-[#252A34] dark:bg-[#15181E]">
+            {/* Quick Actions & Presets */}
+            <div className="border-b border-[#E4E6EB] pb-6 dark:border-[#252A34]">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-sm font-semibold text-[#111315] dark:text-[#F4F5F7]">
+                  Presets
+                </h3>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleRandomize}
+                    className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#D8DCE3] bg-white px-3 text-xs font-medium text-[#111315] transition-colors hover:bg-[#F6F7F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#2C323F] dark:bg-[#11141A] dark:text-[#F4F5F7] dark:hover:bg-[#1D222B] cursor-pointer"
+                  >
+                    <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Randomize</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[#D8DCE3] bg-white px-3 text-xs font-medium text-[#5C626D] transition-colors hover:bg-[#F6F7F9] hover:text-[#111315] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#2C323F] dark:bg-[#11141A] dark:text-[#9AA1AD] dark:hover:bg-[#1D222B] dark:hover:text-[#F4F5F7] cursor-pointer"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Reset</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                {FACE_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => onChange((prev) => ({ ...prev, ...preset.config }))}
+                    className="inline-flex items-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-[#E4E6EB] bg-white px-3 py-1.5 text-xs font-medium text-[#111315] transition-colors hover:border-[#111315] hover:bg-[#F6F7F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] dark:border-[#252A34] dark:bg-[#11141A] dark:text-[#F4F5F7] dark:hover:border-[#525A69] dark:hover:bg-[#1C2029] cursor-pointer"
+                  >
+                    <Face
+                      size={22}
+                      collar={false}
+                      blink={false}
+                      label=""
+                      expression={preset.config.expression}
+                      hair={preset.config.hair}
+                      accessory={preset.config.accessory}
+                      facialHair={preset.config.facialHair}
+                      tone={preset.config.tone}
+                    />
+                    <span>{preset.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Expression Grid */}
             <div>
               <div className="flex items-baseline justify-between">
@@ -328,7 +239,7 @@ export function FaceStudio({ config, onChange }: FaceStudioProps) {
                           : "border-[#E4E6EB] bg-white text-[#111315] hover:border-[#B6BCC8] hover:bg-[#F6F7F9] dark:border-[#252A34] dark:bg-[#11141A] dark:text-[#F4F5F7] dark:hover:border-[#3B4252] dark:hover:bg-[#171B23]"
                       )}
                     >
-                      <NotionFace
+                      <Face
                         expression={item.id}
                         hair={config.hair}
                         tone={config.tone}
@@ -459,6 +370,106 @@ export function FaceStudio({ config, onChange }: FaceStudioProps) {
                       </button>
                     );
                   })}
+                </div>
+              </div>
+            </div>
+
+            {/* Scale, Behavior, Frame & Canvas Controls */}
+            <div className="border-t border-[#E4E6EB] pt-6 dark:border-[#252A34]">
+              <h3 className="text-sm font-semibold text-[#111315] dark:text-[#F4F5F7]">
+                Display &amp; Behavior
+              </h3>
+
+              <div className="mt-4 flex items-center justify-between gap-4">
+                <label
+                  htmlFor="face-size-slider"
+                  className="text-xs font-medium text-[#5C626D] whitespace-nowrap dark:text-[#9AA1AD]"
+                >
+                  Scale
+                </label>
+                <input
+                  id="face-size-slider"
+                  type="range"
+                  min={24}
+                  max={200}
+                  step={4}
+                  value={previewSize}
+                  onChange={(e) => setPreviewSize(Number(e.target.value))}
+                  className="h-1.5 w-full cursor-pointer accent-[#2563EB]"
+                />
+                <span className="w-12 text-right font-mono text-xs tabular-nums text-[#111315] dark:text-[#F4F5F7]">
+                  {previewSize}px
+                </span>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  {(
+                    [
+                      { key: "lookAtCursor", label: "Track Cursor" },
+                      { key: "blink", label: "Idle Blink" },
+                      { key: "collar", label: "Collar" },
+                      { key: "flip", label: "Mirror" },
+                    ] as const
+                  ).map((toggle) => {
+                    const active = config[toggle.key];
+                    return (
+                      <button
+                        key={toggle.key}
+                        type="button"
+                        onClick={() => update(toggle.key, !active)}
+                        aria-pressed={active}
+                        className={cn(
+                          "rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+                          active
+                            ? "border-[#111315] bg-[#111315] text-white dark:border-[#F4F5F7] dark:bg-[#F4F5F7] dark:text-[#111315]"
+                            : "border-[#D8DCE3] bg-white text-[#5C626D] hover:text-[#111315] dark:border-[#2C323F] dark:bg-[#11141A] dark:text-[#9AA1AD] dark:hover:text-[#F4F5F7]"
+                        )}
+                      >
+                        {toggle.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Frame selector (none / squircle only — circle removed) */}
+                  <div className="flex items-center gap-1 rounded-md border border-[#E4E6EB] bg-[#F6F7F9] p-0.5 dark:border-[#252A34] dark:bg-[#11141A]">
+                    {(["none", "squircle"] as FaceFrame[]).map((fr) => (
+                      <button
+                        key={fr}
+                        type="button"
+                        onClick={() => update("frame", fr)}
+                        className={cn(
+                          "rounded px-2.5 py-1 text-xs font-medium capitalize transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+                          config.frame === fr
+                            ? "bg-white text-[#111315] shadow-xs dark:bg-[#232833] dark:text-[#F4F5F7]"
+                            : "text-[#5C626D] hover:text-[#111315] dark:text-[#9AA1AD]"
+                        )}
+                      >
+                        {fr}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Canvas Backdrop toggle */}
+                  <div className="flex items-center gap-1 rounded-md border border-[#E4E6EB] bg-[#F6F7F9] p-0.5 dark:border-[#252A34] dark:bg-[#11141A]">
+                    {(["light", "dark"] as const).map((mode) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setCanvasBackdrop(mode)}
+                        className={cn(
+                          "rounded px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer",
+                          canvasBackdrop === mode
+                            ? "bg-white text-[#111315] shadow-xs dark:bg-[#232833] dark:text-[#F4F5F7]"
+                            : "text-[#5C626D] hover:text-[#111315] dark:text-[#9AA1AD]"
+                        )}
+                      >
+                        {mode === "light" ? "Paper" : "Dark"}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
