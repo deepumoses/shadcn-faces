@@ -1,37 +1,34 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "experimentalDecorators": true,
-    "useDefineForClassFields": false,
-    "module": "ESNext",
-    "types": ["vite/client"],
-    "lib": [
-      "ES2022",
-      "DOM",
-      "DOM.Iterable"
-    ],
-    "skipLibCheck": true,
-    "moduleResolution": "bundler",
-    "isolatedModules": true,
-    "moduleDetection": "force",
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
     "jsx": "react-jsx",
+    "incremental": true,
     "paths": {
-      "@/lib/face-types": [
-        "./registry/faces/lib/face-types"
-      ],
-      "@/hooks/use-cursor-look": [
-        "./registry/faces/hooks/use-cursor-look"
-      ],
-      "@/components/ui/face": [
-        "./registry/faces/components/face"
-      ],
-      "@/*": [
-        "./*"
-      ]
+      "@/*": ["./src/*"],
+      "@/registry": ["./registry.json"]
     },
-    "allowImportingTsExtensions": true,
-    "noEmit": true
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "target": "ES2017"
   },
-  "exclude": ["dist"]
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "next-env.d.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
 }

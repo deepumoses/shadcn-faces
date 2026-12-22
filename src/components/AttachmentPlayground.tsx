@@ -1,12 +1,14 @@
+"use client";
+
 import * as React from "react";
-import { FaceAttach } from "@/registry/faces/components/face-attach";
-import { FaceButton } from "@/registry/faces/components/face-button";
+import { FaceAttach } from "@/components/ui/face-attach";
+import { FaceButton } from "@/components/ui/face-button";
 import {
   FACE_EXPRESSIONS,
   type FaceConfig,
   type FaceExpression,
   type FacePlacement,
-} from "@/registry/faces/lib/face-types";
+} from "@/lib/face-types";
 import { CopyButton } from "./CopyButton";
 import { cn } from "@/lib/utils";
 

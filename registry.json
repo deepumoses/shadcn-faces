@@ -1,8 +1,61 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "faces",
+  "name": "Faces",
   "homepage": "https://shadcn-faces.vercel.app",
   "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Faces Theme",
+      "description": "Minimal monochrome editorial theme tokens using Tailwind v4 and shadcn/ui CSS variables.",
+      "cssVars": {
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.145 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.145 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.145 0 0)",
+          "primary": "oklch(0.205 0 0)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.97 0 0)",
+          "secondary-foreground": "oklch(0.205 0 0)",
+          "muted": "oklch(0.97 0 0)",
+          "muted-foreground": "oklch(0.556 0 0)",
+          "accent": "oklch(0.97 0 0)",
+          "accent-foreground": "oklch(0.205 0 0)",
+          "destructive": "oklch(0.577 0.245 27.325)",
+          "destructive-foreground": "oklch(0.985 0 0)",
+          "border": "oklch(0.922 0 0)",
+          "input": "oklch(0.922 0 0)",
+          "ring": "oklch(0.708 0 0)",
+          "radius": "0.5rem"
+        },
+        "dark": {
+          "background": "oklch(0.145 0 0)",
+          "foreground": "oklch(0.985 0 0)",
+          "card": "oklch(0.17 0 0)",
+          "card-foreground": "oklch(0.985 0 0)",
+          "popover": "oklch(0.17 0 0)",
+          "popover-foreground": "oklch(0.985 0 0)",
+          "primary": "oklch(0.922 0 0)",
+          "primary-foreground": "oklch(0.205 0 0)",
+          "secondary": "oklch(0.269 0 0)",
+          "secondary-foreground": "oklch(0.985 0 0)",
+          "muted": "oklch(0.269 0 0)",
+          "muted-foreground": "oklch(0.708 0 0)",
+          "accent": "oklch(0.269 0 0)",
+          "accent-foreground": "oklch(0.985 0 0)",
+          "destructive": "oklch(0.704 0.191 22.216)",
+          "destructive-foreground": "oklch(0.985 0 0)",
+          "border": "oklch(1 0 0 / 10%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.556 0 0)",
+          "radius": "0.5rem"
+        }
+      },
+      "files": []
+    },
     {
       "name": "face-types",
       "type": "registry:lib",
@@ -12,7 +65,7 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "registry/faces/lib/face-types.ts",
+          "path": "src/lib/face-types.ts",
           "type": "registry:lib"
         }
       ]
@@ -26,7 +79,7 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "registry/faces/hooks/use-cursor-look.ts",
+          "path": "src/hooks/use-cursor-look.ts",
           "type": "registry:hook"
         }
       ]
@@ -43,7 +96,7 @@
       ],
       "files": [
         {
-          "path": "registry/faces/components/face.tsx",
+          "path": "src/components/ui/face.tsx",
           "type": "registry:ui"
         }
       ],
@@ -107,7 +160,7 @@
       ],
       "files": [
         {
-          "path": "registry/faces/components/face-attach.tsx",
+          "path": "src/components/ui/face-attach.tsx",
           "type": "registry:ui"
         }
       ]
@@ -124,7 +177,7 @@
       ],
       "files": [
         {
-          "path": "registry/faces/components/face-button.tsx",
+          "path": "src/components/ui/face-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -138,23 +191,23 @@
       "registryDependencies": [],
       "files": [
         {
-          "path": "registry/faces/lib/face-types.ts",
+          "path": "src/lib/face-types.ts",
           "type": "registry:lib"
         },
         {
-          "path": "registry/faces/hooks/use-cursor-look.ts",
+          "path": "src/hooks/use-cursor-look.ts",
           "type": "registry:hook"
         },
         {
-          "path": "registry/faces/components/face.tsx",
+          "path": "src/components/ui/face.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "registry/faces/components/face-attach.tsx",
+          "path": "src/components/ui/face-attach.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "registry/faces/components/face-button.tsx",
+          "path": "src/components/ui/face-button.tsx",
           "type": "registry:ui"
         }
       ],
@@ -205,6 +258,34 @@
           }
         }
       }
+    },
+    {
+      "name": "face-studio",
+      "type": "registry:block",
+      "title": "Face Studio",
+      "description": "Interactive Face Studio and Element Attachment Playground block with live trait pickers, presets, JSX generator, and UI patterns.",
+      "dependencies": ["lucide-react", "class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/faces-kit.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/face-studio-block.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/FaceStudio.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/AttachmentPlayground.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/CopyButton.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

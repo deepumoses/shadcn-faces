@@ -1,6 +1,8 @@
+"use client";
+
 import * as React from "react";
 import { Shuffle, RotateCcw } from "lucide-react";
-import { Face } from "@/registry/faces/components/face";
+import { Face } from "@/components/ui/face";
 import {
   FACE_ACCESSORIES,
   FACE_EXPRESSIONS,
@@ -15,7 +17,7 @@ import {
   type FaceFrame,
   type FaceHairStyle,
   type FaceTone,
-} from "@/registry/faces/lib/face-types";
+} from "@/lib/face-types";
 import { CopyButton } from "./CopyButton";
 import { cn } from "@/lib/utils";
 
