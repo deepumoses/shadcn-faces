@@ -8,6 +8,19 @@ import { FaceButton } from "@/components/ui/face-button";
 import { useCursorLook, useNaturalBlink } from "@/hooks/use-cursor-look";
 import { FACE_EXPRESSIONS, FACE_PRESETS } from "@/lib/face-types";
 
+export { FaceAvatarStack } from "@/components/variations/face-avatar-stack";
+export { FaceButtonDanger } from "@/components/variations/face-button-danger";
+export { FaceButtonGroup } from "@/components/variations/face-button-group";
+export { FaceButtonPeek } from "@/components/variations/face-button-peek";
+export { FaceButtonSleep } from "@/components/variations/face-button-sleep";
+export { FaceEmptyState } from "@/components/variations/face-empty-state";
+export { FaceExpressionsGrid } from "@/components/variations/face-expressions-grid";
+export { FaceFeedbackPicker } from "@/components/variations/face-feedback-picker";
+export { FaceInputValidation } from "@/components/variations/face-input-validation";
+export { FaceSearchBar } from "@/components/variations/face-search-bar";
+export { FaceStatusBadge } from "@/components/variations/face-status-badge";
+export { FaceToastCard } from "@/components/variations/face-toast-card";
+
 export function FacesKitDemo() {
   return (
     <div className="flex flex-col items-center justify-center gap-8 p-10">
@@ -50,21 +63,21 @@ export function FacesKitDemo() {
 
 export function FaceDemo() {
   return (
-    <div className="flex min-h-[380px] flex-col items-center justify-center gap-6 p-10">
+    <div className="flex min-h-[320px] flex-col items-center justify-center gap-6 p-10">
       <Face
         expression="happy"
         hair="classic"
         accessory="round-glasses"
-        size={168}
+        size={156}
         lookAtCursor
         blink
       />
       <div className="flex flex-wrap items-center justify-center gap-4">
-        <Face expression="thinking" hair="curly" size={56} />
-        <Face expression="wink" hair="bob" tone="cobalt" size={56} />
-        <Face expression="celebrate" hair="beanie" tone="emerald" size={56} />
-        <Face expression="nervous" hair="spiky" tone="crimson" size={56} />
-        <Face expression="cool" hair="bun" accessory="sunglasses" size={56} />
+        <Face expression="thinking" hair="curly" size={52} />
+        <Face expression="wink" hair="bob" tone="cobalt" size={52} />
+        <Face expression="celebrate" hair="beanie" tone="emerald" size={52} />
+        <Face expression="nervous" hair="spiky" tone="crimson" size={52} />
+        <Face expression="cool" hair="bun" accessory="sunglasses" size={52} />
       </div>
     </div>
   );
@@ -72,7 +85,7 @@ export function FaceDemo() {
 
 export function FaceAttachDemo() {
   return (
-    <div className="flex min-h-[380px] flex-wrap items-center justify-center gap-10 p-10">
+    <div className="flex min-h-[320px] flex-wrap items-center justify-center gap-10 p-10">
       <FaceAttach
         placement="peek-top"
         expression="neutral"
@@ -113,7 +126,7 @@ export function FaceAttachDemo() {
         <input
           type="text"
           placeholder="Focus to react..."
-          className="h-10 w-56 rounded-lg border bg-background px-3 text-sm"
+          className="h-10 w-52 rounded-lg border bg-background px-3 text-sm"
         />
       </FaceAttach>
     </div>
@@ -122,7 +135,7 @@ export function FaceAttachDemo() {
 
 export function FaceButtonDemo() {
   return (
-    <div className="flex min-h-[380px] flex-wrap items-center justify-center gap-6 p-10">
+    <div className="flex min-h-[320px] flex-wrap items-center justify-center gap-6 p-10">
       <FaceButton
         facePlacement="left"
         expression="happy"
@@ -167,7 +180,7 @@ export function CursorLookDemo() {
   return (
     <div
       ref={boxRef}
-      className="flex min-h-[360px] flex-col items-center justify-center gap-6 p-10"
+      className="flex min-h-[280px] flex-col items-center justify-center gap-6 p-10"
     >
       <div className="flex items-center gap-6">
         <div className="relative flex size-16 items-center justify-center rounded-full border-2 border-foreground bg-card">

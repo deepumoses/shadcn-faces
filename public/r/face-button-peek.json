@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-button-peek",
+  "title": "Peeking Action Button",
+  "description": "Action button with a beanie-wearing face peeking over the top edge that reacts on hover and celebrates on click.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face-button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-button-peek.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { FaceButton } from \"@/components/ui/face-button\";\n\nexport function FaceButtonPeek() {\n  const [count, setCount] = React.useState(0);\n\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <FaceButton\n        facePlacement=\"peek-top\"\n        expression=\"neutral\"\n        hoverExpression=\"excited\"\n        activeExpression=\"celebrate\"\n        faceProps={{ hair: \"beanie\", accessory: \"blush\", lookAtCursor: true }}\n        onClick={() => setCount((n) => n + 1)}\n      >\n        Ship Release\n      </FaceButton>\n      <span className=\"font-mono text-muted-foreground text-xs tabular-nums\">\n        {count === 0\n          ? \"Hover or click to react\"\n          : `Shipped ${count} ${count === 1 ? \"time\" : \"times\"}`}\n      </span>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "buttons"
+  ],
+  "type": "registry:component"
+}

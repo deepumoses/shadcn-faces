@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-empty-state",
+  "title": "Empty State Card",
+  "description": "Clean monochrome empty state panel with a sleeping character that wakes and celebrates when the action is triggered.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face.json",
+    "https://shadcn-faces.vercel.app/r/face-button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-empty-state.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { Face } from \"@/components/ui/face\";\nimport { FaceButton } from \"@/components/ui/face-button\";\n\nexport function FaceEmptyState() {\n  const [created, setCreated] = React.useState(false);\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col items-center rounded-xl border border-dashed border-border bg-card p-8 text-center\">\n      <Face\n        expression={created ? \"celebrate\" : \"sleeping\"}\n        hair=\"wavy\"\n        accessory={created ? \"blush\" : \"none\"}\n        size={72}\n        lookAtCursor\n      />\n      <h3 className=\"mt-4 font-semibold text-base\">\n        {created ? \"Project created!\" : \"No projects yet\"}\n      </h3>\n      <p className=\"mt-1.5 text-muted-foreground text-xs\">\n        {created\n          ? \"Your workspace is ready to start building.\"\n          : \"Create your first project to wake things up.\"}\n      </p>\n      <div className=\"mt-5\">\n        <FaceButton\n          size=\"sm\"\n          expression=\"neutral\"\n          hoverExpression=\"happy\"\n          activeExpression=\"celebrate\"\n          faceProps={{ hair: \"beanie\" }}\n          onClick={() => setCreated((v) => !v)}\n        >\n          {created ? \"Reset Empty State\" : \"New Project\"}\n        </FaceButton>\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "cards"
+  ],
+  "type": "registry:component"
+}

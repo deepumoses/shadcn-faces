@@ -4,63 +4,10 @@
   "homepage": "https://shadcn-faces.vercel.app",
   "items": [
     {
-      "name": "theme",
-      "type": "registry:theme",
-      "title": "Faces Theme",
-      "description": "Minimal monochrome editorial theme tokens using Tailwind v4 and shadcn/ui CSS variables.",
-      "cssVars": {
-        "light": {
-          "background": "oklch(1 0 0)",
-          "foreground": "oklch(0.145 0 0)",
-          "card": "oklch(1 0 0)",
-          "card-foreground": "oklch(0.145 0 0)",
-          "popover": "oklch(1 0 0)",
-          "popover-foreground": "oklch(0.145 0 0)",
-          "primary": "oklch(0.205 0 0)",
-          "primary-foreground": "oklch(0.985 0 0)",
-          "secondary": "oklch(0.97 0 0)",
-          "secondary-foreground": "oklch(0.205 0 0)",
-          "muted": "oklch(0.97 0 0)",
-          "muted-foreground": "oklch(0.556 0 0)",
-          "accent": "oklch(0.97 0 0)",
-          "accent-foreground": "oklch(0.205 0 0)",
-          "destructive": "oklch(0.577 0.245 27.325)",
-          "destructive-foreground": "oklch(0.985 0 0)",
-          "border": "oklch(0.922 0 0)",
-          "input": "oklch(0.922 0 0)",
-          "ring": "oklch(0.708 0 0)",
-          "radius": "0.5rem"
-        },
-        "dark": {
-          "background": "oklch(0.145 0 0)",
-          "foreground": "oklch(0.985 0 0)",
-          "card": "oklch(0.17 0 0)",
-          "card-foreground": "oklch(0.985 0 0)",
-          "popover": "oklch(0.17 0 0)",
-          "popover-foreground": "oklch(0.985 0 0)",
-          "primary": "oklch(0.922 0 0)",
-          "primary-foreground": "oklch(0.205 0 0)",
-          "secondary": "oklch(0.269 0 0)",
-          "secondary-foreground": "oklch(0.985 0 0)",
-          "muted": "oklch(0.269 0 0)",
-          "muted-foreground": "oklch(0.708 0 0)",
-          "accent": "oklch(0.269 0 0)",
-          "accent-foreground": "oklch(0.985 0 0)",
-          "destructive": "oklch(0.704 0.191 22.216)",
-          "destructive-foreground": "oklch(0.985 0 0)",
-          "border": "oklch(1 0 0 / 10%)",
-          "input": "oklch(1 0 0 / 15%)",
-          "ring": "oklch(0.556 0 0)",
-          "radius": "0.5rem"
-        }
-      },
-      "files": []
-    },
-    {
       "name": "face-types",
       "type": "registry:lib",
       "title": "Face Types & Presets",
-      "description": "TypeScript types, 12 expression definitions, 9 hairstyle keys, accessories, ink tones, and character presets for the Faces registry.",
+      "description": "TypeScript types, 12 expression definitions, 9 hairstyle keys, accessories, ink tones, and character presets.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -89,6 +36,7 @@
       "type": "registry:ui",
       "title": "Face",
       "description": "Configurable monochrome SVG face component supporting 12 expressions, 9 hairstyles, 8 accessories, 5 facial hair styles, eye tracking, ambient expression animations, and dark mode.",
+      "categories": ["primitives"],
       "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [
         "https://shadcn-faces.vercel.app/r/face-types.json",
@@ -153,6 +101,7 @@
       "type": "registry:ui",
       "title": "FaceAttach",
       "description": "Composable wrapper that attaches a Face next to or peeking over any button, input, or UI element with automatic hover, active, focus, and disabled expression transitions.",
+      "categories": ["primitives"],
       "dependencies": ["clsx", "tailwind-merge"],
       "registryDependencies": [
         "https://shadcn-faces.vercel.app/r/face.json",
@@ -170,6 +119,7 @@
       "type": "registry:ui",
       "title": "FaceButton",
       "description": "Drop-in shadcn/ui Button component with an integrated expression-reactive Face positioned left, right, or peeking above the button.",
+      "categories": ["primitives", "buttons"],
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
       "registryDependencies": [
         "https://shadcn-faces.vercel.app/r/face.json",
@@ -186,7 +136,8 @@
       "name": "faces-kit",
       "type": "registry:component",
       "title": "Faces Complete Kit",
-      "description": "Installs the complete Faces registry bundle in one request: Face, FaceAttach, FaceButton, useCursorLook hook, TypeScript presets, and expression animation CSS.",
+      "description": "Installs the complete core bundle in one request: Face, FaceAttach, FaceButton, hooks, TypeScript presets, and expression animation CSS.",
+      "categories": ["primitives"],
       "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
       "registryDependencies": [],
       "files": [
@@ -260,29 +211,213 @@
       }
     },
     {
-      "name": "face-studio",
-      "type": "registry:block",
-      "title": "Face Studio",
-      "description": "Interactive Face Studio and Element Attachment Playground block with live trait pickers, presets, JSX generator, and UI patterns.",
-      "dependencies": ["lucide-react", "class-variance-authority", "clsx", "tailwind-merge"],
+      "name": "face-button-peek",
+      "type": "registry:component",
+      "title": "Peeking Action Button",
+      "description": "Action button with a beanie-wearing face peeking over the top edge that reacts on hover and celebrates on click.",
+      "categories": ["buttons"],
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
       "registryDependencies": [
-        "https://shadcn-faces.vercel.app/r/faces-kit.json"
+        "https://shadcn-faces.vercel.app/r/face-button.json"
       ],
       "files": [
         {
-          "path": "src/components/face-studio-block.tsx",
+          "path": "src/components/variations/face-button-peek.tsx",
           "type": "registry:component"
-        },
+        }
+      ]
+    },
+    {
+      "name": "face-button-danger",
+      "type": "registry:component",
+      "title": "Destructive Confirm Button",
+      "description": "Two-step destructive confirmation button whose face turns nervous on hover and surprised while confirming.",
+      "categories": ["buttons"],
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face-button.json"
+      ],
+      "files": [
         {
-          "path": "src/components/FaceStudio.tsx",
+          "path": "src/components/variations/face-button-danger.tsx",
           "type": "registry:component"
-        },
+        }
+      ]
+    },
+    {
+      "name": "face-button-sleep",
+      "type": "registry:component",
+      "title": "Sleep / Wake Button",
+      "description": "Toggleable button that sleeps peacefully while disabled and wakes up with interactive expressions when enabled.",
+      "categories": ["buttons"],
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face-button.json"
+      ],
+      "files": [
         {
-          "path": "src/components/AttachmentPlayground.tsx",
+          "path": "src/components/variations/face-button-sleep.tsx",
           "type": "registry:component"
-        },
+        }
+      ]
+    },
+    {
+      "name": "face-button-group",
+      "type": "registry:component",
+      "title": "Reaction Button Variants",
+      "description": "Showcase of default, secondary, outline, and ghost FaceButton variants with distinct characters and placements.",
+      "categories": ["buttons"],
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face-button.json"
+      ],
+      "files": [
         {
-          "path": "src/components/CopyButton.tsx",
+          "path": "src/components/variations/face-button-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "face-input-validation",
+      "type": "registry:component",
+      "title": "Validation-Aware Input",
+      "description": "Text input with an attached face that shifts between neutral, thinking, happy, and nervous based on live input.",
+      "categories": ["inputs"],
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face-attach.json",
+        "https://shadcn-faces.vercel.app/r/face-types.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/variations/face-input-validation.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "face-search-bar",
+      "type": "registry:component",
+      "title": "Reactive Search Bar",
+      "description": "Search input paired with a glasses-wearing character that thinks on focus, tracks the cursor, and celebrates on submit.",
+      "categories": ["inputs"],
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face-attach.json",
+        "https://shadcn-faces.vercel.app/r/face-types.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/variations/face-search-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "face-empty-state",
+      "type": "registry:component",
+      "title": "Empty State Card",
+      "description": "Clean monochrome empty state panel with a sleeping character that wakes and celebrates when the action is triggered.",
+      "categories": ["cards"],
+      "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face.json",
+        "https://shadcn-faces.vercel.app/r/face-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/variations/face-empty-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "face-avatar-stack",
+      "type": "registry:component",
+      "title": "Team Avatar Stack",
+      "description": "Overlapping squircle-framed character avatars built from FACE_PRESETS with smooth hover lift.",
+      "categories": ["cards"],
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face.json",
+        "https://shadcn-faces.vercel.app/r/face-types.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/variations/face-avatar-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "face-feedback-picker",
+      "type": "registry:component",
+      "title": "Mood Feedback Picker",
+      "description": "Compact rating widget letting users pick between sad, neutral, happy, and excited faces.",
+      "categories": ["feedback"],
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face.json",
+        "https://shadcn-faces.vercel.app/r/face-types.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/variations/face-feedback-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "face-status-badge",
+      "type": "registry:component",
+      "title": "Status Badge Pills",
+      "description": "Compact pill badges pairing expressive mini faces with system status states.",
+      "categories": ["feedback"],
+      "dependencies": ["clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face.json",
+        "https://shadcn-faces.vercel.app/r/face-types.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/variations/face-status-badge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "face-toast-card",
+      "type": "registry:component",
+      "title": "Notification Cards",
+      "description": "Dismissible toast/notification cards with peeking corner faces matching success and warning tones.",
+      "categories": ["feedback", "cards"],
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face-attach.json",
+        "https://shadcn-faces.vercel.app/r/face-types.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/variations/face-toast-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "face-expressions-grid",
+      "type": "registry:component",
+      "title": "Expressions Specimen Grid",
+      "description": "Interactive grid rendering all 12 expressions where clicking any specimen copies its JSX snippet.",
+      "categories": ["cards"],
+      "dependencies": ["lucide-react", "clsx", "tailwind-merge"],
+      "registryDependencies": [
+        "https://shadcn-faces.vercel.app/r/face.json",
+        "https://shadcn-faces.vercel.app/r/face-types.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/variations/face-expressions-grid.tsx",
           "type": "registry:component"
         }
       ]

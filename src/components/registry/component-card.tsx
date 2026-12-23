@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { Check, Code2, Copy, Eye } from "lucide-react";
 import { useState } from "react";
 
 import { OpenInV0Button } from "@/components/registry/open-in-v0";
@@ -12,26 +12,39 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Component } from "@/lib/registry";
+
+export interface SourceFile {
+  path: string;
+  content: string;
+}
 
 interface ComponentCardProps {
   component: Component;
   baseUrl: string;
   prompt: string;
+  sources: SourceFile[];
+}
+
+type PackageManager = "npx" | "pnpm" | "bun";
+
+function formatCli(pm: PackageManager, registryUrl: string) {
+  if (pm === "pnpm") return `pnpm dlx shadcn@latest add ${registryUrl}`;
+  if (pm === "bun") return `bunx --bun shadcn@latest add ${registryUrl}`;
+  return `npx shadcn@latest add ${registryUrl}`;
 }
 
 export function ComponentCard({
   component,
   baseUrl,
   prompt,
+  sources,
 }: ComponentCardProps) {
-  const [copied, setCopied] = useState(false);
+  const [pm, setPm] = useState<PackageManager>("npx");
+  const [copiedCli, setCopiedCli] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
+  const [activeFilePath, setActiveFilePath] = useState(sources[0]?.path ?? "");
 
   const normalizedHost = (baseUrl || "shadcn-faces.vercel.app").replace(
     /^https?:\/\//,
@@ -39,77 +52,156 @@ export function ComponentCard({
   );
   const registryUrl = `https://${normalizedHost}/r/${component.name}.json`;
   const v0RegistryUrl =
-    component.type === "registry:block" || component.type === "registry:component"
+    component.type === "registry:component"
       ? registryUrl
       : `https://${normalizedHost}/r/faces-kit.json`;
-  const npxCommand = `npx shadcn@latest add ${registryUrl}`;
+  const installCmd = formatCli(pm, registryUrl);
 
-  const copyToClipboard = async () => {
+  const activeFile =
+    sources.find((f) => f.path === activeFilePath) ?? sources[0];
+
+  const copyText = async (text: string, onDone: (v: boolean) => void) => {
     try {
-      await navigator.clipboard.writeText(npxCommand);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy text: ", err);
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Ignore clipboard failures in restricted environments
     }
+    onDone(true);
+    setTimeout(() => onDone(false), 1800);
   };
 
   return (
     <section>
-      <Card id="starting-kit" className="border-foreground/25">
-        <CardHeader>
-          <div className="flex flex-col gap-4">
-            <CardTitle className="font-medium text-lg">Preview</CardTitle>
-
-            <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-16">
+      <Card id="starting-kit" className="border-foreground/15">
+        <CardHeader className="space-y-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="space-y-1">
+              <CardTitle className="font-medium text-lg">
+                {component.title}
+              </CardTitle>
               <CardDescription>{component.description}</CardDescription>
+            </div>
 
-              <div className="flex items-center gap-2 sm:ml-auto">
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipContent className="font-mono">
-                      Copy npx command
-                    </TooltipContent>
-                    <TooltipTrigger asChild>
-                      <Button
-                        onClick={copyToClipboard}
-                        variant="outline"
-                        size="icon"
-                        aria-label="Copy npx command to clipboard"
-                      >
-                        {copied ? (
-                          <Check className="size-4" />
-                        ) : (
-                          <Copy className="size-4" />
-                        )}
-                      </Button>
-                    </TooltipTrigger>
-                  </Tooltip>
-                </TooltipProvider>
+            <div className="flex shrink-0 items-center gap-2">
+              <OpenInV0Button
+                registryUrl={v0RegistryUrl}
+                title={component.title}
+                prompt={prompt}
+              />
+            </div>
+          </div>
 
-                <OpenInV0Button
-                  registryUrl={v0RegistryUrl}
-                  title={`${component.title}`}
-                  prompt={prompt}
-                />
+          <div className="flex flex-col gap-2 rounded-lg border bg-muted p-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2 overflow-x-auto">
+              <div className="flex shrink-0 items-center gap-0.5 rounded-md border bg-background p-0.5">
+                {(["npx", "pnpm", "bun"] as PackageManager[]).map((manager) => (
+                  <button
+                    key={manager}
+                    type="button"
+                    onClick={() => setPm(manager)}
+                    className={`cursor-pointer rounded px-2 py-0.5 font-mono text-xs transition-colors ${
+                      pm === manager
+                        ? "bg-foreground text-background"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {manager}
+                  </button>
+                ))}
               </div>
+              <code className="whitespace-nowrap font-mono text-xs">
+                {installCmd}
+              </code>
             </div>
 
-            <div className="flex items-center justify-between gap-2 rounded-md border bg-muted px-3 py-2">
-              <code className="truncate font-mono text-xs">{npxCommand}</code>
-            </div>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => copyText(installCmd, setCopiedCli)}
+              className="shrink-0"
+            >
+              {copiedCli ? (
+                <Check className="mr-1.5 size-3.5" />
+              ) : (
+                <Copy className="mr-1.5 size-3.5" />
+              )}
+              {copiedCli ? "Copied" : "Copy CLI"}
+            </Button>
           </div>
         </CardHeader>
 
-        <CardContent className="flex flex-col items-center justify-center gap-4 rounded-md px-6">
-          <div className="h-[720px] w-full overflow-hidden rounded-md border border-border">
-            <iframe
-              id="iframe"
-              src={`/demo/${component.name}`}
-              className="h-full w-full"
-              title={`${component.title} Preview`}
-            />
-          </div>
+        <CardContent>
+          <Tabs defaultValue="preview" className="w-full">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <TabsList>
+                <TabsTrigger value="preview" className="gap-1.5">
+                  <Eye className="size-3.5" />
+                  Preview
+                </TabsTrigger>
+                <TabsTrigger value="code" className="gap-1.5">
+                  <Code2 className="size-3.5" />
+                  Code
+                </TabsTrigger>
+              </TabsList>
+
+              {activeFile && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => copyText(activeFile.content, setCopiedCode)}
+                >
+                  {copiedCode ? (
+                    <Check className="mr-1.5 size-3.5" />
+                  ) : (
+                    <Copy className="mr-1.5 size-3.5" />
+                  )}
+                  {copiedCode ? "Copied Code" : "Copy Code"}
+                </Button>
+              )}
+            </div>
+
+            <TabsContent value="preview">
+              <div className="h-[520px] w-full overflow-hidden rounded-lg border border-border bg-card">
+                <iframe
+                  id="iframe"
+                  src={`/demo/${component.name}`}
+                  className="h-full w-full"
+                  title={`${component.title} Preview`}
+                />
+              </div>
+            </TabsContent>
+
+            <TabsContent value="code">
+              <div className="overflow-hidden rounded-lg border border-border bg-muted">
+                {sources.length > 1 && (
+                  <div className="flex flex-wrap gap-1 border-b bg-card p-2">
+                    {sources.map((file) => (
+                      <button
+                        key={file.path}
+                        type="button"
+                        onClick={() => setActiveFilePath(file.path)}
+                        className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-xs transition-colors ${
+                          file.path === activeFile?.path
+                            ? "bg-foreground text-background"
+                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                        }`}
+                      >
+                        {file.path.split("/").pop()}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {activeFile && (
+                  <div className="border-b px-4 py-2 font-mono text-muted-foreground text-xs">
+                    {activeFile.path}
+                  </div>
+                )}
+                <pre className="max-h-[520px] overflow-auto p-4 font-mono text-xs leading-relaxed">
+                  <code>{activeFile?.content ?? ""}</code>
+                </pre>
+              </div>
+            </TabsContent>
+          </Tabs>
         </CardContent>
       </Card>
     </section>

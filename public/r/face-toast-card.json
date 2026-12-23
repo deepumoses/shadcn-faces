@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-toast-card",
+  "title": "Notification Cards",
+  "description": "Dismissible toast/notification cards with peeking corner faces matching success and warning tones.",
+  "dependencies": [
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face-attach.json",
+    "https://shadcn-faces.vercel.app/r/face-types.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-toast-card.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { X } from \"lucide-react\";\n\nimport { FaceAttach } from \"@/components/ui/face-attach\";\nimport type { FaceExpression, FaceHairStyle, FaceTone } from \"@/lib/face-types\";\n\nconst NOTICES: {\n  id: string;\n  title: string;\n  body: string;\n  expression: FaceExpression;\n  hoverExpression: FaceExpression;\n  hair: FaceHairStyle;\n  tone: FaceTone;\n}[] = [\n  {\n    id: \"shipped\",\n    title: \"Deployment ready\",\n    body: \"All checks passed on production.\",\n    expression: \"celebrate\",\n    hoverExpression: \"excited\",\n    hair: \"beanie\",\n    tone: \"emerald\",\n  },\n  {\n    id: \"warn\",\n    title: \"Rate limit approaching\",\n    body: \"You have used 88% of your quota.\",\n    expression: \"nervous\",\n    hoverExpression: \"surprised\",\n    hair: \"spiky\",\n    tone: \"crimson\",\n  },\n];\n\nexport function FaceToastCard() {\n  const [dismissed, setDismissed] = React.useState<string[]>([]);\n  const visible = NOTICES.filter((n) => !dismissed.includes(n.id));\n\n  if (visible.length === 0) {\n    return (\n      <button\n        type=\"button\"\n        onClick={() => setDismissed([])}\n        className=\"cursor-pointer rounded-lg border border-border bg-card px-4 py-2 font-medium text-xs hover:bg-muted\"\n      >\n        Restore notifications\n      </button>\n    );\n  }\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col gap-4\">\n      {visible.map((notice) => (\n        <FaceAttach\n          key={notice.id}\n          placement=\"bottom-right\"\n          expression={notice.expression}\n          hoverExpression={notice.hoverExpression}\n          faceProps={{\n            hair: notice.hair,\n            tone: notice.tone,\n            size: 36,\n            collar: false,\n          }}\n          className=\"w-full\"\n        >\n          <div className=\"flex w-full items-start justify-between gap-3 rounded-xl border border-border bg-card p-4 shadow-xs\">\n            <div className=\"min-w-0\">\n              <p className=\"font-semibold text-sm\">{notice.title}</p>\n              <p className=\"mt-0.5 text-muted-foreground text-xs\">\n                {notice.body}\n              </p>\n            </div>\n            <button\n              type=\"button\"\n              aria-label={`Dismiss ${notice.title}`}\n              onClick={() => setDismissed((prev) => [...prev, notice.id])}\n              className=\"shrink-0 cursor-pointer rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground\"\n            >\n              <X className=\"size-3.5\" />\n            </button>\n          </div>\n        </FaceAttach>\n      ))}\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "feedback",
+    "cards"
+  ],
+  "type": "registry:component"
+}

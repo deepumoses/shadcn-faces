@@ -1,24 +1,28 @@
 # Faces Registry
 
-A configurable **shadcn/ui** component registry of expressive illustrated monochrome SVG faces, built following the [Vercel Registry Starter](https://github.com/vercel/registry-starter) architecture (Next.js App Router, Tailwind CSS v4, Open in v0, and MCP support).
-
-## Features
-
-- **12 expressions**, **9 hairstyles**, **8 accessories**, **5 facial hair styles**, **6 ink tones**
-- **Live registry UI**: searchable sidebar, dedicated `/registry/[name]` pages with iframe previews, `/tokens` design tokens & expression specimen sheet, and light/dark mode
-- **Open in v0** button for every item
-- **MCP ready**: Cursor & Windsurf integration tabs pointing at `/r/registry.json`
-- **Accessible by default**: respects `prefers-reduced-motion`, adapts to light/dark themes, and supports decorative or labeled `aria-*` modes
+A **shadcn/ui** component registry of expressive illustrated monochrome SVG faces and ready-to-copy UI variations (buttons, inputs, empty states, avatars, status badges, feedback pickers, notifications, and expression grids).
 
 ## Quick Install
 
-Install the complete kit in one command:
+Install the core kit:
 
 ```bash
 npx shadcn@latest add https://shadcn-faces.vercel.app/r/faces-kit.json
 ```
 
-Or add the `@faces` namespace to your project's `components.json`:
+Or install any individual variation:
+
+```bash
+npx shadcn@latest add https://shadcn-faces.vercel.app/r/face-button-peek.json
+npx shadcn@latest add https://shadcn-faces.vercel.app/r/face-button-danger.json
+npx shadcn@latest add https://shadcn-faces.vercel.app/r/face-input-validation.json
+npx shadcn@latest add https://shadcn-faces.vercel.app/r/face-avatar-stack.json
+npx shadcn@latest add https://shadcn-faces.vercel.app/r/face-feedback-picker.json
+```
+
+### Namespace Setup (optional)
+
+Add `@faces` to your `components.json`:
 
 ```json
 {
@@ -28,37 +32,31 @@ Or add the `@faces` namespace to your project's `components.json`:
 }
 ```
 
-Then install any item:
+Then run `npx shadcn@latest add @faces/<name>`.
 
-```bash
-npx shadcn@latest add @faces/face
-npx shadcn@latest add @faces/face-attach
-npx shadcn@latest add @faces/face-button
-npx shadcn@latest add @faces/face-studio
-```
+## Components
 
-## Registry Items
+### Variations
+- `face-button-peek` — Peeking Action Button
+- `face-button-danger` — Destructive Confirm Button
+- `face-button-sleep` — Sleep / Wake Button
+- `face-button-group` — Reaction Button Variants
+- `face-input-validation` — Validation-Aware Input
+- `face-search-bar` — Reactive Search Bar
+- `face-empty-state` — Empty State Card
+- `face-avatar-stack` — Team Avatar Stack
+- `face-feedback-picker` — Mood Feedback Picker
+- `face-status-badge` — Status Badge Pills
+- `face-toast-card` — Notification Cards
+- `face-expressions-grid` — Expressions Specimen Grid
 
-| Item | Type | Description |
-| --- | --- | --- |
-| `theme` | `registry:theme` | Minimal monochrome theme tokens (Tailwind v4 CSS variables). |
-| `face-studio` | `registry:block` | Interactive Face Studio & Element Attachment Playground block. |
-| `faces-kit` | `registry:component` | Self-contained bundle with `Face`, `FaceAttach`, `FaceButton`, hooks, types, and animation CSS. |
-| `face` | `registry:ui` | Core monochrome SVG face component with ambient expression animation CSS. |
-| `face-attach` | `registry:ui` | Composable wrapper attaching a reactive `Face` next to or peeking over any UI element. |
-| `face-button` | `registry:ui` | CVA-styled button with an integrated expression-reactive `Face` (`faceButtonVariants` exported). |
-| `use-cursor-look` | `registry:hook` | `useCursorLook` pointer-tracking hook and `useNaturalBlink` blinking hook. |
-| `face-types` | `registry:lib` | TypeScript types, expression definitions, ink palettes, and character presets. |
-
-## File Structure
-
-- `src/app/(registry)/` — Registry home, `/tokens`, and `/registry/[name]` detail pages
-- `src/app/demo/[name]/` — Standalone interactive preview routes rendered in component cards
-- `src/components/registry/` — `RegistrySidebar`, `ComponentCard`, `OpenInV0Button`, `MCPTabs`, `AddToCursor`, `ModeToggle`
-- `src/components/ui/` — Registry UI primitives (`face`, `face-attach`, `face-button`) and starter shell primitives
-- `src/hooks/` — `use-cursor-look` (registry item) and `use-mobile`
-- `src/lib/` — `face-types` (registry item), `registry.ts`, and `utils.ts`
-- `registry.json` — Official shadcn/ui registry manifest compiled into `public/r/*.json`
+### Core Primitives & Bundles
+- `faces-kit` — Complete self-contained core bundle
+- `face` — Core monochrome SVG face component + animation CSS
+- `face-attach` — Reactive wrapper for any UI element
+- `face-button` — CVA-styled button with integrated `Face`
+- `use-cursor-look` — Pointer-tracking and blinking hooks
+- `face-types` — TypeScript types, expressions, tones, and presets
 
 ## Development
 

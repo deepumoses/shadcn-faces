@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-expressions-grid",
+  "title": "Expressions Specimen Grid",
+  "description": "Interactive grid rendering all 12 expressions where clicking any specimen copies its JSX snippet.",
+  "dependencies": [
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face.json",
+    "https://shadcn-faces.vercel.app/r/face-types.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-expressions-grid.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Check } from \"lucide-react\";\n\nimport { Face } from \"@/components/ui/face\";\nimport { FACE_EXPRESSIONS, type FaceExpression } from \"@/lib/face-types\";\nimport { cn } from \"@/lib/utils\";\n\nexport function FaceExpressionsGrid() {\n  const [copiedId, setCopiedId] = React.useState<FaceExpression | null>(null);\n\n  const copySnippet = async (expression: FaceExpression) => {\n    const snippet = `<Face expression=\"${expression}\" />`;\n    try {\n      await navigator.clipboard.writeText(snippet);\n    } catch {\n      // Ignore clipboard failures in restricted environments\n    }\n    setCopiedId(expression);\n    window.setTimeout(() => setCopiedId(null), 1500);\n  };\n\n  return (\n    <div className=\"grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4\">\n      {FACE_EXPRESSIONS.map((item) => {\n        const isCopied = copiedId === item.id;\n        return (\n          <button\n            key={item.id}\n            type=\"button\"\n            onClick={() => copySnippet(item.id)}\n            className={cn(\n              \"group flex cursor-pointer flex-col items-center rounded-xl border border-border bg-card p-4 text-center transition-colors hover:bg-accent\",\n            )}\n          >\n            <div className=\"transition-transform duration-150 group-hover:scale-105\">\n              <Face\n                expression={item.id}\n                hair=\"classic\"\n                accessory=\"round-glasses\"\n                blink={false}\n                size={56}\n                label=\"\"\n              />\n            </div>\n            <span className=\"mt-2 inline-flex items-center gap-1 font-mono font-medium text-xs\">\n              {isCopied && <Check className=\"size-3 text-emerald-600\" />}\n              {isCopied ? \"Copied JSX\" : item.id}\n            </span>\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "cards"
+  ],
+  "type": "registry:component"
+}

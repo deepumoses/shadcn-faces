@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "faces-kit",
   "title": "Faces Complete Kit",
-  "description": "Installs the complete Faces registry bundle in one request: Face, FaceAttach, FaceButton, useCursorLook hook, TypeScript presets, and expression animation CSS.",
+  "description": "Installs the complete core bundle in one request: Face, FaceAttach, FaceButton, hooks, TypeScript presets, and expression animation CSS.",
   "dependencies": [
     "class-variance-authority",
     "clsx",
@@ -83,5 +83,8 @@
       }
     }
   },
+  "categories": [
+    "primitives"
+  ],
   "type": "registry:component"
 }

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-button-group",
+  "title": "Reaction Button Variants",
+  "description": "Showcase of default, secondary, outline, and ghost FaceButton variants with distinct characters and placements.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face-button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-button-group.tsx",
+      "content": "\"use client\";\n\nimport { FaceButton } from \"@/components/ui/face-button\";\n\nexport function FaceButtonGroup() {\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      <FaceButton\n        variant=\"default\"\n        size=\"sm\"\n        facePlacement=\"left\"\n        expression=\"happy\"\n        hoverExpression=\"excited\"\n        activeExpression=\"celebrate\"\n        faceProps={{ hair: \"classic\", accessory: \"round-glasses\" }}\n      >\n        Default\n      </FaceButton>\n      <FaceButton\n        variant=\"secondary\"\n        size=\"sm\"\n        facePlacement=\"right\"\n        expression=\"thinking\"\n        hoverExpression=\"wink\"\n        activeExpression=\"happy\"\n        faceProps={{ hair: \"curly\", tone: \"cobalt\" }}\n      >\n        Secondary\n      </FaceButton>\n      <FaceButton\n        variant=\"outline\"\n        size=\"sm\"\n        facePlacement=\"left\"\n        expression=\"cool\"\n        hoverExpression=\"wink\"\n        activeExpression=\"celebrate\"\n        faceProps={{ hair: \"bun\", accessory: \"sunglasses\" }}\n      >\n        Outline\n      </FaceButton>\n      <FaceButton\n        variant=\"ghost\"\n        size=\"sm\"\n        facePlacement=\"left\"\n        expression=\"neutral\"\n        hoverExpression=\"happy\"\n        activeExpression=\"excited\"\n        faceProps={{ hair: \"wavy\", tone: \"emerald\" }}\n      >\n        Ghost\n      </FaceButton>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "buttons"
+  ],
+  "type": "registry:component"
+}

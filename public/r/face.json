@@ -65,5 +65,8 @@
       }
     }
   },
+  "categories": [
+    "primitives"
+  ],
   "type": "registry:ui"
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Blocks,
   ChevronDown,
   Component,
   Home,
@@ -38,22 +37,13 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import {
-  getBlocks,
-  getComponents,
-  getHooksAndLibs,
-  getUIPrimitives,
-} from "@/lib/registry";
+import { getComponents, getHooksAndLibs, getUIPrimitives } from "@/lib/registry";
 
-const uiItems = getUIPrimitives();
 const componentItems = getComponents();
-const blockItems = getBlocks();
+const uiItems = getUIPrimitives();
 const helperItems = getHooksAndLibs();
 
-export const gettingStartedItems = [
-  { title: "Home", path: "/" },
-  { title: "Design Tokens", path: "/tokens" },
-];
+export const gettingStartedItems = [{ title: "All Components", path: "/" }];
 
 export function MobileSidebarTrigger() {
   const { setOpenMobile } = useSidebar();
@@ -77,7 +67,6 @@ export function RegistrySidebar() {
   const { setOpenMobile } = useSidebar();
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [filteredBlocks, setFilteredBlocks] = useState(blockItems);
   const [filteredComponents, setFilteredComponents] = useState(componentItems);
   const [filteredUiItems, setFilteredUiItems] = useState(uiItems);
   const [filteredHelpers, setFilteredHelpers] = useState(helperItems);
@@ -85,7 +74,6 @@ export function RegistrySidebar() {
   useEffect(() => {
     const q = searchTerm.trim().toLowerCase();
     if (!q) {
-      setFilteredBlocks(blockItems);
       setFilteredComponents(componentItems);
       setFilteredUiItems(uiItems);
       setFilteredHelpers(helperItems);
@@ -94,14 +82,12 @@ export function RegistrySidebar() {
     const matches = (item: { title: string; name: string }) =>
       item.title.toLowerCase().includes(q) ||
       item.name.toLowerCase().includes(q);
-    setFilteredBlocks(blockItems.filter(matches));
     setFilteredComponents(componentItems.filter(matches));
     setFilteredUiItems(uiItems.filter(matches));
     setFilteredHelpers(helperItems.filter(matches));
   }, [searchTerm]);
 
   const sections = [
-    { label: "Blocks", icon: Blocks, items: filteredBlocks },
     { label: "Components", icon: Component, items: filteredComponents },
     { label: "UI Primitives", icon: ToyBrick, items: filteredUiItems },
     { label: "Hooks & Lib", icon: Wrench, items: filteredHelpers },
@@ -129,7 +115,7 @@ export function RegistrySidebar() {
             <Search className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search..."
+              placeholder="Search components..."
               className="pl-8"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -146,7 +132,7 @@ export function RegistrySidebar() {
                 <SidebarGroupLabel className="flex cursor-pointer items-center justify-between">
                   <div className="flex min-w-0 items-center">
                     <Home className="size-4 flex-shrink-0" />
-                    <span className="ml-2">Getting Started</span>
+                    <span className="ml-2">Browse</span>
                   </div>
                   <ChevronDown className="size-4 flex-shrink-0 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-180" />
                 </SidebarGroupLabel>

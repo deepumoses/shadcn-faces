@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-feedback-picker",
+  "title": "Mood Feedback Picker",
+  "description": "Compact rating widget letting users pick between sad, neutral, happy, and excited faces.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face.json",
+    "https://shadcn-faces.vercel.app/r/face-types.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-feedback-picker.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { Face } from \"@/components/ui/face\";\nimport type { FaceExpression } from \"@/lib/face-types\";\nimport { cn } from \"@/lib/utils\";\n\nconst FEEDBACK_OPTIONS: {\n  id: FaceExpression;\n  label: string;\n  hair: \"classic\" | \"bob\" | \"curly\" | \"beanie\";\n}[] = [\n  { id: \"sad\", label: \"Poor\", hair: \"classic\" },\n  { id: \"neutral\", label: \"Okay\", hair: \"bob\" },\n  { id: \"happy\", label: \"Good\", hair: \"curly\" },\n  { id: \"excited\", label: \"Great\", hair: \"beanie\" },\n];\n\nexport function FaceFeedbackPicker() {\n  const [selected, setSelected] = React.useState<FaceExpression | null>(null);\n\n  return (\n    <div className=\"w-full max-w-sm rounded-xl border border-border bg-card p-5 text-center\">\n      <p className=\"font-semibold text-sm\">How was your experience?</p>\n      <p className=\"mt-1 text-muted-foreground text-xs\">\n        Pick a mood to send quick feedback\n      </p>\n      <div className=\"mt-4 grid grid-cols-4 gap-2\">\n        {FEEDBACK_OPTIONS.map((option) => {\n          const active = selected === option.id;\n          return (\n            <button\n              key={option.id}\n              type=\"button\"\n              onClick={() => setSelected(option.id)}\n              aria-pressed={active}\n              className={cn(\n                \"flex cursor-pointer flex-col items-center gap-1.5 rounded-lg border p-2.5 transition-all\",\n                active\n                  ? \"border-foreground bg-accent scale-105\"\n                  : \"border-border bg-background hover:bg-muted\",\n              )}\n            >\n              <Face\n                expression={option.id}\n                hair={option.hair}\n                collar={false}\n                blink={false}\n                size={36}\n                label=\"\"\n              />\n              <span className=\"font-medium text-xs\">{option.label}</span>\n            </button>\n          );\n        })}\n      </div>\n      {selected && (\n        <p className=\"mt-3 font-mono text-muted-foreground text-xs\">\n          Thanks for rating: {selected}\n        </p>\n      )}\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "feedback"
+  ],
+  "type": "registry:component"
+}

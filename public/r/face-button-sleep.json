@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-button-sleep",
+  "title": "Sleep / Wake Button",
+  "description": "Toggleable button that sleeps peacefully while disabled and wakes up with interactive expressions when enabled.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face-button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-button-sleep.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { FaceButton } from \"@/components/ui/face-button\";\n\nexport function FaceButtonSleep() {\n  const [locked, setLocked] = React.useState(true);\n\n  return (\n    <div className=\"flex flex-wrap items-center justify-center gap-3\">\n      <FaceButton\n        variant=\"outline\"\n        disabled={locked}\n        expression=\"happy\"\n        hoverExpression=\"wink\"\n        activeExpression=\"excited\"\n        faceProps={{ hair: \"bob\", accessory: \"earrings\" }}\n      >\n        Sync Workspace\n      </FaceButton>\n      <button\n        type=\"button\"\n        onClick={() => setLocked((v) => !v)}\n        className=\"h-10 cursor-pointer whitespace-nowrap rounded-lg border border-border bg-secondary px-3.5 font-medium text-secondary-foreground text-xs transition-colors hover:bg-accent\"\n      >\n        {locked ? \"Wake Up\" : \"Put to Sleep\"}\n      </button>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "buttons"
+  ],
+  "type": "registry:component"
+}

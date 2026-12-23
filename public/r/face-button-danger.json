@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-button-danger",
+  "title": "Destructive Confirm Button",
+  "description": "Two-step destructive confirmation button whose face turns nervous on hover and surprised while confirming.",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face-button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-button-danger.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { FaceButton } from \"@/components/ui/face-button\";\n\nexport function FaceButtonDanger() {\n  const [confirming, setConfirming] = React.useState(false);\n\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <FaceButton\n        variant=\"destructive\"\n        facePlacement=\"left\"\n        expression={confirming ? \"surprised\" : \"neutral\"}\n        hoverExpression=\"nervous\"\n        activeExpression=\"surprised\"\n        faceProps={{ hair: \"spiky\", accessory: \"bandaid\" }}\n        onClick={() => setConfirming((v) => !v)}\n      >\n        {confirming ? \"Confirm Removal\" : \"Remove Project\"}\n      </FaceButton>\n      <span className=\"text-muted-foreground text-xs\">\n        {confirming ? \"Click again to reset\" : \"Turns nervous on hover\"}\n      </span>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "buttons"
+  ],
+  "type": "registry:component"
+}

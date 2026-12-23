@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-input-validation",
+  "title": "Validation-Aware Input",
+  "description": "Text input with an attached face that shifts between neutral, thinking, happy, and nervous based on live input.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face-attach.json",
+    "https://shadcn-faces.vercel.app/r/face-types.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-input-validation.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { FaceAttach } from \"@/components/ui/face-attach\";\nimport type { FaceExpression } from \"@/lib/face-types\";\n\nexport function FaceInputValidation() {\n  const [value, setValue] = React.useState(\"\");\n\n  const expression: FaceExpression = React.useMemo(() => {\n    const trimmed = value.trim().toLowerCase();\n    if (!trimmed) return \"neutral\";\n    if (\n      trimmed.includes(\"error\") ||\n      trimmed.includes(\"bug\") ||\n      trimmed.includes(\"fail\")\n    ) {\n      return \"nervous\";\n    }\n    if (trimmed.length >= 6) return \"happy\";\n    return \"thinking\";\n  }, [value]);\n\n  const statusText =\n    expression === \"happy\"\n      ? \"Looks good\"\n      : expression === \"nervous\"\n        ? \"Contains a warning word\"\n        : expression === \"thinking\"\n          ? \"Keep typing (6+ chars)...\"\n          : 'Try \"faces-ui\" or \"error\"';\n\n  return (\n    <div className=\"w-full max-w-xs space-y-2\">\n      <FaceAttach\n        placement=\"right\"\n        forceExpression={expression}\n        faceProps={{\n          hair: \"curly\",\n          accessory: \"round-glasses\",\n          size: 38,\n          lookAtCursor: true,\n        }}\n        className=\"w-full\"\n      >\n        <input\n          type=\"text\"\n          value={value}\n          onChange={(e) => setValue(e.target.value)}\n          placeholder=\"Workspace slug...\"\n          aria-label=\"Workspace slug\"\n          className=\"h-10 w-full rounded-lg border border-input bg-background px-3.5 text-sm placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20\"\n        />\n      </FaceAttach>\n      <p className=\"text-muted-foreground text-xs\">{statusText}</p>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "inputs"
+  ],
+  "type": "registry:component"
+}

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "face-types",
   "title": "Face Types & Presets",
-  "description": "TypeScript types, 12 expression definitions, 9 hairstyle keys, accessories, ink tones, and character presets for the Faces registry.",
+  "description": "TypeScript types, 12 expression definitions, 9 hairstyle keys, accessories, ink tones, and character presets.",
   "dependencies": [],
   "registryDependencies": [],
   "files": [

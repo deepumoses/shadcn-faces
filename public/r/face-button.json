@@ -19,5 +19,9 @@
       "type": "registry:ui"
     }
   ],
+  "categories": [
+    "primitives",
+    "buttons"
+  ],
   "type": "registry:ui"
 }

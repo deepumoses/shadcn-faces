@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-avatar-stack",
+  "title": "Team Avatar Stack",
+  "description": "Overlapping squircle-framed character avatars built from FACE_PRESETS with smooth hover lift.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face.json",
+    "https://shadcn-faces.vercel.app/r/face-types.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-avatar-stack.tsx",
+      "content": "\"use client\";\n\nimport { Face } from \"@/components/ui/face\";\nimport { FACE_PRESETS } from \"@/lib/face-types\";\n\nexport function FaceAvatarStack() {\n  return (\n    <div className=\"flex flex-col items-center gap-3\">\n      <div className=\"flex -space-x-3\">\n        {FACE_PRESETS.slice(0, 5).map((preset) => (\n          <div\n            key={preset.id}\n            title={`${preset.name} — ${preset.role}`}\n            className=\"rounded-xl bg-background p-0.5 ring-2 ring-background transition-transform duration-150 hover:z-10 hover:-translate-y-1 hover:scale-110\"\n          >\n            <Face\n              size={44}\n              frame=\"squircle\"\n              collar\n              blink={false}\n              label={preset.name}\n              {...preset.config}\n            />\n          </div>\n        ))}\n        <div className=\"flex size-12 items-center justify-center rounded-xl border border-border bg-muted font-mono font-medium text-muted-foreground text-xs ring-2 ring-background\">\n          +8\n        </div>\n      </div>\n      <p className=\"text-muted-foreground text-xs\">\n        Hover any avatar to inspect the team\n      </p>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "cards"
+  ],
+  "type": "registry:component"
+}

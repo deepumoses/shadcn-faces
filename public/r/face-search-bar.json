@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "face-search-bar",
+  "title": "Reactive Search Bar",
+  "description": "Search input paired with a glasses-wearing character that thinks on focus, tracks the cursor, and celebrates on submit.",
+  "dependencies": [
+    "lucide-react",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "https://shadcn-faces.vercel.app/r/face-attach.json",
+    "https://shadcn-faces.vercel.app/r/face-types.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/variations/face-search-bar.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Search } from \"lucide-react\";\n\nimport { FaceAttach } from \"@/components/ui/face-attach\";\nimport type { FaceExpression } from \"@/lib/face-types\";\n\nexport function FaceSearchBar() {\n  const [query, setQuery] = React.useState(\"\");\n  const [submitted, setSubmitted] = React.useState(false);\n\n  const forced: FaceExpression | undefined = submitted ? \"celebrate\" : undefined;\n\n  const handleSubmit = (e: React.FormEvent) => {\n    e.preventDefault();\n    if (!query.trim()) return;\n    setSubmitted(true);\n    window.setTimeout(() => setSubmitted(false), 1200);\n  };\n\n  return (\n    <form onSubmit={handleSubmit} className=\"w-full max-w-sm\">\n      <FaceAttach\n        placement=\"left\"\n        expression=\"neutral\"\n        hoverExpression=\"happy\"\n        focusExpression=\"thinking\"\n        forceExpression={forced}\n        faceProps={{\n          hair: \"classic\",\n          accessory: \"square-glasses\",\n          size: 38,\n          lookAtCursor: true,\n        }}\n        className=\"w-full\"\n      >\n        <div className=\"relative flex w-full items-center\">\n          <Search\n            className=\"pointer-events-none absolute left-3 size-4 text-muted-foreground\"\n            aria-hidden=\"true\"\n          />\n          <input\n            type=\"search\"\n            value={query}\n            onChange={(e) => {\n              setQuery(e.target.value);\n              setSubmitted(false);\n            }}\n            placeholder=\"Search components...\"\n            aria-label=\"Search components\"\n            className=\"h-10 w-full rounded-lg border border-input bg-background pr-3.5 pl-9 text-sm placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20\"\n          />\n        </div>\n      </FaceAttach>\n    </form>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "inputs"
+  ],
+  "type": "registry:component"
+}
